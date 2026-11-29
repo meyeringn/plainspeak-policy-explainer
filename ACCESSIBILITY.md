@@ -21,11 +21,20 @@ Automated tools catch only some barriers. Until the manual review is done, pleas
 
 The first automated scan found issues that are now fixed: labeling for the reading-supports toolbar and the text-size buttons' spoken names (now matching the words you see on screen).
 
+## Added in the November 2026 redesign
+
+- **Redline marks** are real buttons. Each one says "Removed:" and "Added:" to screen readers, because most screen readers do not announce strikethrough. Selecting a mark opens its explanation, and `aria-expanded` reports whether it is open.
+- **Report card** results use a check or cross symbol, a written "Met" or "Needs work" label, and color, so the result never depends on color alone.
+- **New colors** were checked with a contrast calculator. Body text is at least 7.4:1 on the paper background; the red pen color is 6.4:1 and the inserted-text green is 7.5:1. The ruled lines on the text box are decorative.
+- **Translations** cover every new label in Spanish, Chinese, and Vietnamese. Meaning-watch notes are written in English and are marked `lang="en"` so screen readers switch voices.
+
 ## Known issues
 
 | Issue | Who it affects | Workaround | Status |
 | --- | --- | --- | --- |
 | Reading-level scores use the Flesch-Kincaid formula, which was designed for English. | Readers using Spanish, Chinese, or Vietnamese | Treat scores in other languages as rough guides. | By design |
+| The analysis and rewrite only work on English text, even when the interface is in another language. | People who want to check a Spanish, Chinese, or Vietnamese notice | None yet. | Planned |
+| Meaning-watch notes are English-only. | Readers using the Spanish, Chinese, or Vietnamese interface | The notes are marked as English so screen readers switch voices. | Planned |
 
 ## Report a barrier
 

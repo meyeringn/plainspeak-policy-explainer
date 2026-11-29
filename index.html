@@ -16,95 +16,743 @@
 <meta name="description" content="A free, browser-only tool that scores public policy text for reading level, flags bureaucratic jargon, and drafts a plain-language rewrite. Clear government writing is a civic access issue, not a style choice." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#1D232B" />
 <style>
   @font-face { font-family:"OpenDyslexic"; src:url("https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Regular.woff") format("woff"); font-weight:400; font-style:normal; font-display:swap; }
   @font-face { font-family:"OpenDyslexic"; src:url("https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Bold.woff") format("woff"); font-weight:700; font-style:normal; font-display:swap; }
-  :root{--base:18px;--paper:#F4F5F2;--card:#fff;--ink:#19222E;--ink-soft:#4A5663;--rule:#DCE0D9;--accent:#1C5C54;--accent-ink:#fff;--highlight:#F2D23E;--flag-ink:#3A2A00;--improved:#1F7A52;--focus:#0B5FFF;--font-body:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--lh:1.6;--ls:0;--ws:normal;--radius:10px}
-  html.contrast{--paper:#000;--card:#0B0B0B;--ink:#fff;--ink-soft:#EDEDED;--rule:#fff;--accent:#5EE0CF;--accent-ink:#000;--highlight:#FFE600;--flag-ink:#000;--improved:#5BE08A;--focus:#FFE600}
-  html.patriotic{--paper:#F7F3E8;--card:#fff;--ink:#16233E;--ink-soft:#4A5568;--rule:#DCD3B8;--accent:#1B3A6B;--accent-ink:#fff;--highlight:#A5283A;--flag-ink:#fff;--improved:#2F6F4F;--focus:#FFCE00}
-  html.dyslexic{--font-body:"OpenDyslexic","Public Sans",system-ui,sans-serif;--lh:1.9;--ls:.03em;--ws:.12em}
-  *{box-sizing:border-box} html{font-size:var(--base);-webkit-text-size-adjust:100%} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:var(--lh);letter-spacing:var(--ls);word-spacing:var(--ws);font-size:1rem}
-  a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.6rem 1rem;z-index:50;border-radius:0 0 8px 0;font-weight:600}.skip:focus{left:0}.wrap{max-width:920px;margin:0 auto;padding:0 1.1rem}
-  header{border-bottom:1px solid var(--rule);background:var(--card)}.head-inner{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:flex-end;justify-content:space-between;padding:1.4rem 0 1.3rem}.brand h1{font-weight:800;font-size:1.7rem;line-height:1.05;margin:0;letter-spacing:-.02em}.brand .eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .35rem}.brand p.tag{margin:.45rem 0 0;color:var(--ink-soft);font-size:.92rem;max-width:46ch}
-  .a11y{border:1px solid var(--rule);border-radius:var(--radius);padding:.55rem .65rem;background:var(--paper)}.a11y .a11y-label{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:0 0 .45rem .15rem}.a11y-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.grp{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}.grp button{border:0;border-right:1px solid var(--rule);border-radius:0}.grp button:last-child{border-right:0}
-  button,select{font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.5rem .75rem}button{cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}button:hover,select:hover{border-color:var(--accent)}button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}button[aria-pressed="true"] .dot::before{content:"✓ "}.language-select{min-width:10.5rem}
-  main{padding:1.8rem 0 3rem}.lead{color:var(--ink-soft);font-size:1rem;margin:0 0 1.4rem;max-width:65ch}label.field-label{display:block;font-weight:600;margin:0 0 .5rem;font-size:.95rem}textarea{width:100%;min-height:190px;resize:vertical;font-family:var(--font-body);font-size:1rem;line-height:1.55;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:.9rem 1rem}textarea::placeholder{color:var(--ink-soft);opacity:.8}.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:.95rem;padding:.65rem 1.2rem}.btn-primary:hover{filter:brightness(1.08);border-color:var(--accent)}
-  .audience{margin-top:1rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);padding:.75rem .85rem}.audience-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}.audience label{font-weight:700}.audience-help{margin:.35rem 0 0;color:var(--ink-soft);font-size:.84rem}.founding{margin-top:1.1rem}.founding-label{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:0 0 .5rem}.founding-row{display:flex;flex-wrap:wrap;gap:.5rem}.founding-btn{font-size:.85rem}.founding-note{margin:.7rem 0 0;font-size:.82rem;color:var(--ink-soft);padding:.6rem .8rem;background:var(--paper);border:1px solid var(--rule);border-radius:8px;max-width:68ch}.founding-note a{color:var(--accent)}
-  .results{margin-top:2.2rem}.results[hidden]{display:none}section.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:1.2rem 1.2rem 1.35rem;margin-bottom:1.2rem}section.card>h2{font-size:.78rem;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 1rem;font-weight:600}.delta-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:1.1rem}.delta-nums{font-family:var(--font-mono);font-size:1.9rem;font-weight:600;letter-spacing:-.01em}.delta-nums .from,.delta-nums .arrow{color:var(--ink-soft)}.delta-nums .arrow{margin:0 .35rem}.delta-nums .to{color:var(--improved)}.delta-badge{font-family:var(--font-mono);font-size:.82rem;font-weight:600;background:color-mix(in srgb,var(--improved) 16%,transparent);color:var(--improved);border:1px solid var(--improved);padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
-  .meter{margin:.4rem 0 .2rem}.meter-track{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--improved) 35%,var(--card)) 0%,color-mix(in srgb,var(--highlight) 55%,var(--card)) 55%,color-mix(in srgb,#C0392B 45%,var(--card)) 100%);border:1px solid var(--rule)}.meter-span{position:absolute;top:0;bottom:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent);border-left:2px dashed var(--ink-soft);border-right:2px dashed var(--ink-soft)}.marker{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink);transition:left .9s cubic-bezier(.22,.61,.36,1)}.marker.before{background:var(--highlight)}.marker.after{background:var(--improved)}.marker .pin{position:absolute;left:50%;transform:translateX(-50%);top:22px;white-space:nowrap;font-family:var(--font-mono);font-size:.68rem;color:var(--ink);font-weight:600}.marker.after .pin{top:-34px;color:var(--improved)}.meter-scale{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.66rem;color:var(--ink-soft);margin-top:2.8rem}@media(prefers-reduced-motion:reduce){.marker{transition:none}}
-  .stakes{margin-top:1.2rem;padding:.85rem 1rem;border-radius:8px;background:color-mix(in srgb,var(--highlight) 18%,var(--card));border:1px solid color-mix(in srgb,var(--highlight) 55%,var(--rule));color:var(--ink);font-size:.95rem}html.contrast .stakes{background:#1a1a00}.stakes strong{font-weight:800}.ease-line{margin-top:.9rem;font-size:.85rem;color:var(--ink-soft);font-family:var(--font-mono)}.share-row{margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.share-note{font-size:.8rem;color:var(--ink-soft)}
-  ul.jargon{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}ul.jargon li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.95rem}.term{background:var(--highlight);color:var(--flag-ink);padding:.08rem .4rem;border-radius:4px;font-weight:600;text-decoration:underline;text-decoration-style:wavy;text-underline-offset:3px}.swap-arrow{color:var(--ink-soft);font-family:var(--font-mono)}.plain{color:var(--improved);font-weight:700}.jargon-empty{color:var(--ink-soft);font-size:.95rem;margin:0}.rewrite-text{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.05rem;font-size:1rem;line-height:1.6;white-space:pre-wrap}.rewrite-note{font-size:.82rem;color:var(--ink-soft);margin:.7rem 0 0;display:flex;align-items:flex-start;gap:.4rem}.copy-row{margin-top:.85rem}.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.chip{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:.25rem .6rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{border-top:1px solid var(--rule);background:var(--card);color:var(--ink-soft);font-size:.82rem}footer .wrap{padding:1.4rem 1.1rem 2rem}footer p{margin:.3rem 0}footer a{color:var(--accent)}@media(max-width:560px){.head-inner{align-items:stretch}.delta-nums{font-size:1.5rem}.language-select{width:100%}}
 
-
-  /* America 250 / July 4th polish. Festive, but still readable. */
-  html.patriotic{--paper:#F7F0DF;--card:#FFF9EA;--ink:#102B4E;--ink-soft:#465C78;--rule:#D5C49A;--accent:#102B4E;--accent-ink:#FFFFFF;--highlight:#B72D44;--flag-ink:#FFFFFF;--improved:#1E6F52;--focus:#FFD84D}
-  html.contrast.patriotic{--paper:#000;--card:#0B0B0B;--ink:#fff;--ink-soft:#EDEDED;--rule:#fff;--accent:#5EE0CF;--accent-ink:#000;--highlight:#FFE600;--flag-ink:#000;--improved:#5BE08A;--focus:#FFE600}
-  html.patriotic body{background:
-    radial-gradient(circle at 6% 12%, rgba(255,255,255,.75) 0 2px, transparent 3px),
-    radial-gradient(circle at 86% 16%, rgba(183,45,68,.18) 0 80px, transparent 82px),
-    radial-gradient(circle at 12% 88%, rgba(16,43,78,.12) 0 100px, transparent 102px),
-    linear-gradient(180deg,#F7F0DF 0%,#F4E7CA 100%);
+  /* Redline theme (default). Every text/background pair below was checked for WCAG AA contrast. */
+  :root{
+    --base:18px;
+    --paper:#EFEAE0;      /* manila folder */
+    --card:#FFFDF8;       /* bond paper */
+    --sheet:#FBF7EE;
+    --ink:#1D232B;        /* 15.6:1 on card */
+    --ink-soft:#4B5560;   /* 7.5:1 on card */
+    --rule:#D8D0BF;
+    --ruled-line:#D3DEE7; /* decorative only */
+    --margin-line:#E6A6A1;/* decorative only */
+    --pen:#B3261E;        /* editor's red pen, 6.4:1 on card */
+    --insert:#0B5E57;     /* inserted text, 7.5:1 on card */
+    --highlight:#FFE27A;
+    --flag-ink:#1D232B;
+    --improved:#0B5E57;
+    --accent:#1D232B;
+    --accent-ink:#FFFDF8;
+    --focus:#0B57D0;
+    --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-head:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --lh:1.6; --ls:0; --ws:normal; --radius:4px;
   }
-  html.contrast.patriotic body{background:#000}
-  html.patriotic header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0F2B4D 0%,#173B68 55%,#102B4E 100%);color:#fff;border-bottom:8px solid #B72D44;box-shadow:0 4px 0 #FFF9EA,0 8px 0 #4C78B4}
-  html.patriotic header:before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:repeating-linear-gradient(90deg,#B72D44 0 70px,#FFF9EA 70px 140px,#4C78B4 140px 210px);opacity:.95}
-  html.patriotic header:after{content:"★ ★ ★";position:absolute;right:1.2rem;bottom:.65rem;color:#F7D66A;font-size:1.1rem;letter-spacing:.6rem;opacity:.7}
-  html.patriotic .head-inner{position:relative;padding-top:2.2rem}
-  html.patriotic .brand .eyebrow,html.patriotic .brand p.tag{color:#DDEBFF}
-  html.patriotic .brand h1{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);font-size:clamp(2rem,7vw,4.2rem);letter-spacing:.015em;text-transform:uppercase}
-  .title-250{display:inline-flex;align-items:center;gap:.45rem;margin-top:.55rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:inherit;background:color-mix(in srgb,var(--highlight) 16%,var(--card));border:1px solid color-mix(in srgb,var(--highlight) 70%,var(--rule));border-radius:999px;padding:.26rem .7rem}
-  html.patriotic .title-250{color:#102B4E;background:#FFF9EA;border-color:#F7D66A;box-shadow:0 2px 0 rgba(0,0,0,.18)}
-  html.patriotic .a11y{background:rgba(255,249,234,.96);border-color:#F7D66A;color:#102B4E;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-  html.patriotic .a11y .a11y-label{color:#B72D44}
-  .america-250{position:relative;margin:0 0 1.4rem;padding:1rem 1.1rem 1.05rem;border:2px solid var(--rule);border-radius:16px;background:var(--card);box-shadow:0 8px 0 color-mix(in srgb,var(--accent) 14%,transparent)}
-  html.patriotic .america-250{background:linear-gradient(135deg,#FFF9EA 0%,#FFFFFF 72%);border-color:#D6BD73;box-shadow:0 8px 0 rgba(16,43,78,.12)}
-  html.patriotic .america-250:before{content:"";position:absolute;left:1rem;right:1rem;top:-10px;height:18px;background:repeating-linear-gradient(90deg,#B72D44 0 28px,#FFF9EA 28px 56px,#4C78B4 56px 84px);border:1px solid #D6BD73;border-radius:999px}
-  .america-250 .kicker{margin:.45rem 0 .25rem;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--highlight);font-weight:700}
-  .america-250 h2{margin:.1rem 0 .4rem;font-size:clamp(1.35rem,4vw,2.15rem);line-height:1.1;color:var(--ink)}
-  .america-250 p{margin:.25rem 0;color:var(--ink-soft);max-width:68ch}
-  .america-250 .mini-flags{display:flex;gap:.4rem;margin-top:.7rem;align-items:center;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-soft);flex-wrap:wrap}
-  .america-250 .mini-flags span:not(.label){width:28px;height:8px;border-radius:999px;background:var(--accent);display:inline-block}.america-250 .mini-flags span:nth-child(2){background:var(--highlight)}.america-250 .mini-flags span:nth-child(3){background:#FFF9EA;border:1px solid var(--rule)}.america-250 .mini-flags span:nth-child(4){background:#4C78B4}
-  html.patriotic main:before{content:"✦";position:fixed;left:1.2rem;top:45%;font-size:5rem;color:rgba(183,45,68,.18);pointer-events:none;z-index:-1}
-  html.patriotic .founding{border:1px solid #D6BD73;border-radius:16px;background:linear-gradient(180deg,#FFF9EA,#FFF4D8);padding:1rem;box-shadow:inset 0 0 0 4px rgba(255,255,255,.45)}
-  html.patriotic .founding-label{color:#B72D44;font-weight:700}
-  html.patriotic .founding-btn{border-color:#D6BD73;background:#fff;color:#102B4E;box-shadow:0 2px 0 rgba(16,43,78,.12)}
-  html.patriotic .founding-btn:before{content:"★";color:#B72D44;font-size:.75rem}
-  html.patriotic .founding-note{background:#fff;border-color:#D6BD73;color:#465C78}
-  html.patriotic section.card{border-color:#D6BD73;box-shadow:0 6px 0 rgba(16,43,78,.08);background:#FFFDF5}
-  html.patriotic section.card>h2{color:#B72D44}
-  html.patriotic .btn-primary{background:#B72D44;border-color:#B72D44;color:#fff}
-  html.patriotic .term{box-shadow:0 2px 0 rgba(16,43,78,.18)}
-  html.patriotic footer{background:#102B4E;color:#DDEBFF;border-top:8px solid #B72D44;box-shadow:0 -4px 0 #FFF9EA,0 -8px 0 #4C78B4}
-  html.patriotic footer a{color:#F7D66A}
-  @media(max-width:560px){html.patriotic header:after{display:none}.america-250{padding:1rem .9rem}.america-250 .mini-flags span:not(.label){width:22px}}
+  html.contrast{--paper:#000;--card:#0B0B0B;--sheet:#000;--ink:#fff;--ink-soft:#EDEDED;--rule:#fff;--ruled-line:transparent;--margin-line:transparent;--pen:#FF8A80;--insert:#7CFFB2;--highlight:#FFE600;--flag-ink:#000;--improved:#7CFFB2;--accent:#fff;--accent-ink:#000;--focus:#FFE600}
+  html.dyslexic{--font-body:"OpenDyslexic","Public Sans",system-ui,sans-serif;--font-head:"OpenDyslexic","Public Sans",system-ui,sans-serif;--lh:1.9;--ls:.03em;--ws:.12em}
 
+  *{box-sizing:border-box}
+  html{font-size:var(--base);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:var(--lh);letter-spacing:var(--ls);word-spacing:var(--ws);font-size:1rem}
+  a{color:var(--insert)}
+  a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--card);padding:.6rem 1rem;z-index:50;font-weight:600}.skip:focus{left:0}
+  .wrap{max-width:940px;margin:0 auto;padding:0 1.1rem}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Masthead: a government memo */
+  header.masthead{background:var(--card);border-bottom:3px double var(--ink)}
+  .head-inner{display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:start;padding-top:1.6rem;padding-bottom:1.4rem;position:relative}
+  .brand .eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .5rem}
+  .brand h1{font-family:var(--font-head);font-weight:600;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.05;margin:0;letter-spacing:-.01em}
+  .brand h1 .h1-plain{position:relative;white-space:nowrap}
+  .brand h1 .h1-plain::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:.02em;height:.14em;background:var(--pen);transform:rotate(-1deg);border-radius:2px}
+  .brand p.tag{margin:.6rem 0 0;color:var(--ink-soft);font-size:.95rem;max-width:48ch}
+  dl.memo{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .9rem;margin:1rem 0 0;font-family:var(--font-mono);font-size:.8rem;border-top:1px solid var(--rule);padding-top:.7rem;max-width:34rem}
+  dl.memo dt{font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+  dl.memo dd{margin:0}
+  dl.memo dd.re{font-weight:600;color:var(--pen)}
+  .stamp{justify-self:end;margin-top:.4rem;transform:rotate(-7deg);border:3px solid var(--pen);color:var(--pen);font-family:var(--font-mono);font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:.35rem .6rem;border-radius:6px;box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3px var(--pen);opacity:.9;pointer-events:none}
+  .title-250{display:none}
+
+  /* Reading supports toolbar */
+  .a11y{grid-column:1/-1;border:1px solid var(--rule);border-radius:var(--radius);padding:.55rem .65rem;background:var(--sheet)}
+  .a11y .a11y-label{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:0 0 .45rem .15rem}
+  .a11y-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+  .grp{display:inline-flex;border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+  .grp button{border:0;border-right:1px solid var(--rule);border-radius:0}.grp button:last-child{border-right:0}
+  button,select{font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:.5rem .75rem;min-height:2.5rem}
+  button{cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+  button:hover,select:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+  button[aria-pressed="true"] .dot::before{content:"✓ "}
+  .language-select{min-width:10.5rem}
+
+  /* Input: a legal pad */
+  main{padding:1.8rem 0 3rem}
+  .lead{color:var(--ink);font-size:1rem;margin:0 0 1.4rem;max-width:65ch}
+  label.field-label{display:block;font-family:var(--font-mono);font-weight:600;margin:0 0 .5rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  textarea{width:100%;min-height:220px;resize:vertical;font-family:var(--font-body);font-size:1rem;line-height:1.75rem;color:var(--ink);border:1px solid var(--rule);border-radius:var(--radius);padding:.45rem 1rem .45rem 3.2rem;
+    background-color:var(--card);
+    background-image:linear-gradient(90deg,transparent 2.4rem,var(--margin-line) 2.4rem,var(--margin-line) calc(2.4rem + 1px),transparent calc(2.4rem + 1px)),repeating-linear-gradient(180deg,transparent 0,transparent calc(1.75rem - 1px),var(--ruled-line) calc(1.75rem - 1px),var(--ruled-line) 1.75rem);
+    background-position:0 0,0 .45rem;background-attachment:local}
+  html.dyslexic textarea{line-height:1.75rem}
+  textarea::placeholder{color:var(--ink-soft);opacity:1}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+  .btn-primary{background:var(--ink);color:var(--card);border-color:var(--ink);font-size:.95rem;padding:.65rem 1.25rem}
+  .btn-primary:hover{background:var(--pen);border-color:var(--pen)}
+  html.contrast .btn-primary:hover{color:#000}
+  .audience{margin-top:1rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);padding:.75rem .85rem}
+  .audience-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}.audience label{font-weight:700}
+  .audience-help{margin:.35rem 0 0;color:var(--ink-soft);font-size:.84rem}
+  .founding{margin-top:1.1rem}
+  .founding-label{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:0 0 .5rem}
+  .founding-row{display:flex;flex-wrap:wrap;gap:.5rem}.founding-btn{font-size:.85rem}
+  .founding-note{margin:.7rem 0 0;font-size:.85rem;color:var(--ink-soft);padding:.6rem .8rem;background:var(--card);border-left:3px solid var(--pen);max-width:68ch}
+
+  /* Results: sheets of paper */
+  .results{margin-top:2.2rem}.results[hidden]{display:none}
+  section.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:1.25rem 1.3rem 1.4rem;margin-bottom:1.3rem;box-shadow:3px 3px 0 var(--rule);position:relative}
+  section.card>h2{font-family:var(--font-head);font-size:1.25rem;font-weight:600;margin:0 0 .9rem;color:var(--ink);letter-spacing:0;text-transform:none}
+  section.card>h2 .sheet-no{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;color:var(--ink-soft);display:block;margin-bottom:.2rem;text-transform:uppercase}
+
+  .delta-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:1.1rem}
+  .delta-nums{font-family:var(--font-mono);font-size:1.9rem;font-weight:600}
+  .delta-nums .from{color:var(--pen);text-decoration:line-through;text-decoration-thickness:3px}
+  .delta-nums .arrow{color:var(--ink-soft);margin:0 .35rem}.delta-nums .to{color:var(--insert)}
+  .delta-badge{font-family:var(--font-mono);font-size:.82rem;font-weight:600;color:var(--insert);border:2px solid var(--insert);padding:.15rem .55rem;border-radius:999px;white-space:nowrap}
+  .meter{margin:.4rem 0 .2rem}
+  .meter-track{position:relative;height:16px;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--insert) 30%,var(--card)) 0%,color-mix(in srgb,var(--highlight) 60%,var(--card)) 55%,color-mix(in srgb,var(--pen) 40%,var(--card)) 100%);border:1px solid var(--ink-soft)}
+  .meter-span{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ink) 12%,transparent);border-left:2px dashed var(--ink-soft);border-right:2px dashed var(--ink-soft)}
+  .marker{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink);transition:left .9s cubic-bezier(.22,.61,.36,1)}
+  .marker.before{background:var(--pen)}.marker.after{background:var(--insert)}
+  .marker .pin{position:absolute;left:50%;transform:translateX(-50%);top:22px;white-space:nowrap;font-family:var(--font-mono);font-size:.68rem;color:var(--ink);font-weight:600}
+  .marker.after .pin{top:-34px;color:var(--insert)}
+  .meter-scale{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.66rem;color:var(--ink-soft);margin-top:2.8rem}
+  @media(prefers-reduced-motion:reduce){.marker{transition:none}}
+  .stakes{margin-top:1.2rem;padding:.85rem 1rem;background:var(--sheet);border-left:4px solid var(--pen);color:var(--ink);font-size:.95rem}
+  .ease-line{margin-top:.9rem;font-size:.85rem;color:var(--ink-soft);font-family:var(--font-mono)}
+  .share-row{margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+  .share-note{font-size:.8rem;color:var(--ink-soft)}
+
+  /* Redline */
+  .redline-help{margin:0 0 .8rem;color:var(--ink-soft);font-size:.9rem;max-width:68ch}
+  .legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin:0 0 1rem;padding:0;list-style:none;font-size:.82rem}
+  .legend li{display:flex;align-items:center;gap:.4rem}
+  .legend .sw{display:inline-block;font-family:var(--font-mono);font-weight:600;padding:0 .3rem}
+  .legend .sw-swap del{color:var(--pen)}.legend .sw-swap ins{color:var(--insert)}
+  .legend .sw-gloss{color:var(--insert);border-bottom:2px dotted var(--insert)}
+  .legend .sw-watch{border:2px dashed var(--pen);border-radius:999px;color:var(--pen)}
+  .redline-count{font-family:var(--font-mono);font-size:.82rem;font-weight:600;margin:0 0 .6rem}
+  .redline-text{background:var(--sheet);border:1px solid var(--rule);padding:1rem 1.1rem 1rem 3rem;font-size:1.02rem;line-height:2.05;white-space:pre-wrap;position:relative;
+    background-image:linear-gradient(90deg,transparent 2.2rem,var(--margin-line) 2.2rem,var(--margin-line) calc(2.2rem + 1px),transparent calc(2.2rem + 1px))}
+  .chg-btn{all:unset;cursor:pointer;border-radius:3px;padding:0 .1rem;display:inline;line-height:inherit;font:inherit}
+  .chg-btn:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+  .chg-btn:hover{background:color-mix(in srgb,var(--highlight) 45%,transparent)}
+  html.contrast .chg-btn:hover{background:#333}
+  .chg del{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+  .chg ins{text-decoration:none;color:var(--insert);font-family:var(--font-head);font-style:italic;font-weight:600;border-bottom:2px solid var(--insert);margin-left:.2rem}
+  .chg.gloss ins{border-bottom-style:dotted;font-style:normal;font-family:var(--font-body);font-weight:600;font-size:.92em}
+  .chg.gloss .kept{border-bottom:2px dotted var(--insert)}
+  .chg.watch .chg-btn{outline:2px dashed var(--pen);outline-offset:2px;border-radius:999px}
+  .chg.watch .chg-btn:focus-visible{outline:3px solid var(--focus)}
+  .chg.watch .flag{font-family:var(--font-mono);font-size:.7rem;font-weight:600;color:var(--pen);margin-left:.25rem;vertical-align:super}
+  .chg-note{display:block;margin:.35rem 0 .5rem;padding:.55rem .75rem;background:var(--card);border-left:3px solid var(--insert);font-size:.88rem;line-height:1.5;white-space:normal}
+  .chg.watch .chg-note{border-left-color:var(--pen)}
+  .chg-note[hidden]{display:none}
+  .split-note{font-size:.82rem;color:var(--ink-soft);margin:.7rem 0 0}
+
+  /* Report card */
+  .report-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:.8rem}
+  .report-score{font-family:var(--font-head);font-size:2rem;font-weight:600}
+  ol.checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  ol.checks li{display:grid;grid-template-columns:1.6rem 1fr auto;gap:.2rem .7rem;align-items:start;padding:.6rem 0;border-bottom:1px solid var(--rule)}
+  .box{width:1.25rem;height:1.25rem;border:2px solid var(--ink);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;line-height:1;margin-top:.15rem}
+  li.pass .box{color:var(--insert);border-color:var(--insert)}
+  li.fail .box{color:var(--pen);border-color:var(--pen)}
+  .check-label{font-weight:600}
+  .check-val{display:block;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-soft);font-weight:400}
+  .verdict{font-family:var(--font-mono);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+  li.pass .verdict{color:var(--insert)} li.fail .verdict{color:var(--pen)}
+  .report-source{font-size:.8rem;color:var(--ink-soft);margin:.8rem 0 0}
+  .report-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+
+  /* Jargon + rewrite */
+  ul.jargon{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+  ul.jargon li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.95rem}
+  .term{background:var(--highlight);color:var(--flag-ink);padding:.05rem .4rem;font-weight:600}
+  .swap-arrow{color:var(--ink-soft);font-family:var(--font-mono)}
+  .plain{color:var(--insert);font-weight:700}
+  .tag-pill{font-family:var(--font-mono);font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:.05rem .45rem;border:1px solid currentColor;border-radius:999px}
+  .tag-pill.watch{color:var(--pen)} .tag-pill.gloss{color:var(--insert)}
+  .jargon-empty{color:var(--ink-soft);font-size:.95rem;margin:0}
+  .rewrite-text{background:var(--sheet);border:1px solid var(--rule);padding:1rem 1.05rem;font-size:1rem;line-height:1.7;white-space:pre-wrap}
+  .rewrite-note{font-size:.84rem;color:var(--ink-soft);margin:.7rem 0 0;display:flex;align-items:flex-start;gap:.4rem}
+  .copy-row{margin-top:.85rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .chip{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:.25rem .6rem}
+
+  footer{border-top:3px double var(--ink);background:var(--card);color:var(--ink-soft);font-size:.84rem}
+  footer .wrap{padding:1.4rem 1.1rem 2rem} footer p{margin:.3rem 0}
+
+  @media(max-width:640px){
+    .head-inner{grid-template-columns:1fr}
+    .stamp{justify-self:start;margin-top:.2rem}
+    .delta-nums{font-size:1.5rem}.language-select{width:100%}
+    ol.checks li{grid-template-columns:1.6rem 1fr}.verdict{grid-column:2}
+    .redline-text{padding-left:1rem;background-image:none;line-height:1.9}
+  }
+
+  /* America 250 theme (optional toggle) */
+  .america-250{display:none}
+  html.patriotic{--paper:#F7F0DF;--card:#FFF9EA;--sheet:#FFF4D8;--ink:#102B4E;--ink-soft:#465C78;--rule:#D5C49A;--pen:#B72D44;--insert:#1E6F52;--improved:#1E6F52;--highlight:#F7D66A;--flag-ink:#102B4E;--accent:#102B4E;--accent-ink:#fff;--focus:#0B57D0;--margin-line:#E7B7BF;--ruled-line:#E4D8B8}
+  html.contrast.patriotic{--paper:#000;--card:#0B0B0B;--sheet:#000;--ink:#fff;--ink-soft:#EDEDED;--rule:#fff;--pen:#FF8A80;--insert:#7CFFB2;--improved:#7CFFB2;--highlight:#FFE600;--flag-ink:#000;--focus:#FFE600;--margin-line:transparent;--ruled-line:transparent}
+  html.patriotic header.masthead{background:linear-gradient(135deg,#0F2B4D 0%,#173B68 55%,#102B4E 100%);color:#fff;border-bottom:8px solid #B72D44;position:relative}
+  html.patriotic header.masthead::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,#B72D44 0 70px,#FFF9EA 70px 140px,#4C78B4 140px 210px)}
+  html.patriotic .head-inner{padding-top:2.4rem}
+  html.patriotic .brand .eyebrow,html.patriotic .brand p.tag,html.patriotic dl.memo dt,html.patriotic dl.memo dd{color:#DDEBFF}
+  html.patriotic dl.memo dd.re{color:#F7D66A}
+  html.patriotic dl.memo{border-top-color:#4C78B4}
+  html.patriotic .brand h1{color:#fff;text-transform:uppercase}
+  html.patriotic .brand h1 .h1-plain::after{background:#F7D66A}
+  html.patriotic .stamp{display:none}
+  html.patriotic .title-250{display:inline-flex;margin-top:.7rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#102B4E;background:#FFF9EA;border:1px solid #F7D66A;border-radius:999px;padding:.26rem .7rem}
+  html.patriotic .a11y{background:#FFF9EA;border-color:#F7D66A;color:#102B4E}
+  html.patriotic .a11y .a11y-label{color:#B72D44}
+  html.patriotic .america-250{display:block;margin:0 0 1.4rem;padding:1rem 1.1rem;border:2px solid #D6BD73;border-radius:12px;background:linear-gradient(135deg,#FFF9EA 0%,#FFFFFF 72%)}
+  .america-250 .kicker{margin:0 0 .25rem;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#B72D44;font-weight:700}
+  .america-250 h2{margin:.1rem 0 .4rem;font-family:var(--font-head);font-size:clamp(1.3rem,4vw,2rem);line-height:1.15;color:#102B4E}
+  .america-250 p{margin:.25rem 0;color:#465C78;max-width:68ch}
+  html.contrast.patriotic header.masthead{background:#000}
+  html.contrast.patriotic .america-250{background:#0B0B0B;border-color:#fff}
+  html.contrast.patriotic .america-250 h2,html.contrast.patriotic .america-250 p,html.contrast.patriotic .america-250 .kicker{color:#fff}
+  html.contrast.patriotic .a11y{background:#0B0B0B;color:#fff;border-color:#fff}
+  html.patriotic footer{background:#102B4E;color:#DDEBFF;border-top:8px solid #B72D44}
+  html.patriotic footer a{color:#F7D66A}
+  html.contrast.patriotic footer{background:#000;color:#fff}
+
+  /* Print: just the results, like a marked-up memo */
+  @media print{
+    :root{--paper:#fff;--card:#fff;--sheet:#fff}
+    body{background:#fff}
+    header.masthead .a11y,.input-area,.actions,.audience,.founding,.share-row,.copy-row,.report-actions,.skip,.america-250,.lead,footer .wrap>p:not(.print-keep){display:none!important}
+    header.masthead{border-bottom:2px solid #000}
+    section.card{box-shadow:none;break-inside:avoid;border-color:#999}
+    .chg-note{display:none!important}
+    .chg.watch .chg-btn{outline:none;border:1.5px dashed #B3261E}
+    .results{margin-top:1rem}
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to the tool</a>
-<header><div class="wrap head-inner"><div class="brand"><p class="eyebrow" data-i18n="eyebrow">Civic Tech · Plain Language</p><h1 data-i18n="title">PlainSpeak Policy Explainer</h1><p class="tag" data-i18n="tag">Clear government writing is a civic access issue, not a style choice.</p><span class="title-250">★ America 250 edition</span></div><div class="a11y" role="group" aria-label="Reading and display settings" data-i18n-attr="aria-label:a11yGroup"><span class="a11y-label" id="a11y-label" data-i18n="readWay">Read your way</span><div class="a11y-row" role="group" aria-labelledby="a11y-label"><div class="grp" role="group" aria-label="Text size" data-i18n-attr="aria-label:textSize"><button type="button" id="text-smaller" aria-label="A− Decrease text size" data-i18n-attr="aria-label:smaller">A−</button><button type="button" id="text-reset" aria-label="Reset text size" data-i18n-attr="aria-label:resetSize">A</button><button type="button" id="text-bigger" aria-label="A+ Increase text size" data-i18n-attr="aria-label:bigger">A+</button></div><button type="button" id="toggle-contrast" aria-pressed="false"><span class="dot"></span><span data-i18n="contrast">High contrast</span></button><button type="button" id="toggle-dyslexic" aria-pressed="false"><span class="dot"></span><span data-i18n="dyslexic">Dyslexia-friendly font</span></button><button type="button" id="toggle-patriotic" aria-pressed="true"><span class="dot"></span><span data-i18n="patriotic">America 250 theme</span></button><select id="language-select" class="language-select" aria-label="Language" data-i18n-attr="aria-label:language"><option value="en">English</option><option value="es">Español</option><option value="zh">简体中文</option><option value="vi">Tiếng Việt</option></select></div></div></div></header>
-<main id="main"><div class="wrap"><section class="america-250" aria-label="America 250 civic access note"><p class="kicker">July 4 · America 250</p><h2>Democracy works better when people can understand it.</h2><p>For the country's 250th birthday, PlainSpeak leans into the founding-document energy without losing the point: plain language is civic access.</p><div class="mini-flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="label">250 years · plain language · civic participation</span></div></section><p class="lead" data-i18n="lead">Paste any ordinance, public notice, or policy text. PlainSpeak scores its reading level, highlights the bureaucratic jargon, and drafts a plain-language version. Everything runs in your browser. Nothing is uploaded anywhere.</p><label class="field-label" for="policy-input" data-i18n="policyText">Policy text</label><textarea id="policy-input" placeholder="Paste the dense policy text here, or load the example to see how it works." data-i18n-attr="placeholder:placeholder"></textarea><div class="actions"><button type="button" class="btn-primary" id="analyze-btn" data-i18n="analyze">Analyze the writing</button><button type="button" id="example-btn" data-i18n="example">Load example notice</button><button type="button" id="clear-btn" data-i18n="clear">Clear</button></div><div class="audience"><div class="audience-row"><label for="audience-select" data-i18n="audienceLabel">Rewrite for</label><select id="audience-select"><option value="age12" data-i18n="audience12">a 12-year-old</option><option value="age16" data-i18n="audience16">a 16-year-old</option><option value="adult" selected data-i18n="audienceAdult">the general public</option><option value="college" data-i18n="audienceCollege">a college reader</option><option value="policy" data-i18n="audiencePolicy">a policymaker</option></select></div><p class="audience-help" data-i18n="audienceHelp">PlainSpeak adjusts sentence length, tone, and explanation level based on your audience.</p></div><div class="founding" role="group" aria-labelledby="founding-label"><span class="founding-label" id="founding-label" data-i18n="foundingLabel">Or try a founding document</span><div class="founding-row"><button type="button" class="founding-btn" data-doc="declaration" data-i18n="docDeclaration">Declaration of Independence</button><button type="button" class="founding-btn" data-doc="articles" data-i18n="docArticles">Articles of Confederation</button><button type="button" class="founding-btn" data-doc="constitution" data-i18n="docConstitution">The Constitution</button><button type="button" class="founding-btn" data-doc="emancipation" data-i18n="docEmancipation">Emancipation Proclamation</button><button type="button" class="founding-btn" data-doc="crpd" data-i18n="docCrpd">UN Disability Rights Convention</button></div><p class="founding-note" id="founding-note" hidden></p></div><p class="sr-only" role="status" aria-live="polite" id="status"></p><div class="results" id="results" hidden><section class="card" aria-labelledby="delta-h"><h2 id="delta-h" data-i18n="readingGrade">Reading grade: before & after</h2><div class="delta-top"><span class="delta-nums" aria-hidden="true"><span class="from" id="grade-from">—</span><span class="arrow">→</span><span class="to" id="grade-to">—</span></span><span class="delta-badge" id="delta-badge">—</span></div><div class="meter"><div class="meter-track" role="img" id="meter-img" aria-label="Reading grade scale"><span class="meter-span" id="meter-span"></span><span class="marker before" id="marker-before"><span class="pin" data-i18n="before">Before</span></span><span class="marker after" id="marker-after"><span class="pin" data-i18n="after">After</span></span></div><div class="meter-scale" aria-hidden="true"><span data-i18n="grade5">Grade 5</span><span>8</span><span>11</span><span>14</span><span>16+</span></div></div><p class="stakes" id="stakes"></p><p class="ease-line" id="ease-line"></p><div class="share-row"><button type="button" id="share-btn" data-i18n="copyShare">Copy share link</button><span class="share-note" id="share-note"></span></div></section><section class="card" aria-labelledby="jargon-h"><h2 id="jargon-h" data-i18n="jargonFound">Bureaucratic jargon we found</h2><ul class="jargon" id="jargon-list"></ul><p class="jargon-empty" id="jargon-empty" hidden data-i18n="jargonEmpty">No common bureaucratic jargon flagged. Nice and direct.</p></section><section class="card" aria-labelledby="rewrite-h"><h2 id="rewrite-h" data-i18n="rewriteHeading">Plain-language first draft</h2><div class="rewrite-text" id="rewrite-text"></div><div class="copy-row"><button type="button" id="copy-btn" data-i18n="copyRewrite">Copy rewrite</button></div><p class="rewrite-note"><span aria-hidden="true">✎</span><span data-i18n="rewriteNote">This is an automatic first draft built from plain-language rules. Read it before you use it because a person should always check that the meaning held.</span></p><div class="chips" id="chips"></div></section></div></div></main>
-<footer><div class="wrap"><p><strong data-i18n="howScoresBold">How it scores:</strong> <span data-i18n="howScores">Reading grade uses the Flesch-Kincaid grade-level formula. Ease uses the Flesch Reading Ease score. Jargon and rewrites come from a curated plain-language rule set.</span></p><p><strong data-i18n="privacyBold">Privacy:</strong> <span data-i18n="privacy">No server and no cookies. Your text only leaves your browser if you click "Copy share link" and send it yourself. Page visits are counted anonymously with GoatCounter.</span></p><p data-i18n="built">Built as part of a civic tech portfolio on plain-language and accessibility. Free to use and fork.</p><p data-i18n="dataVerified">Data last verified: November 2026</p><p><a href="https://github.com/meyeringn/plainspeak-policy-explainer/blob/main/ACCESSIBILITY.md" data-i18n="a11yStatement">Accessibility statement</a></p></div></footer>
+<header class="masthead">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <p class="eyebrow" data-i18n="eyebrow">Civic Tech · Plain Language</p>
+      <h1><span class="h1-plain">PlainSpeak</span> <span data-i18n="titleSuffix">Policy Explainer</span></h1>
+      <p class="tag" data-i18n="tag">Clear government writing is a civic access issue, not a style choice.</p>
+      <span class="title-250">★ America 250 edition</span>
+      <dl class="memo">
+        <dt data-i18n="memoTo">To</dt><dd data-i18n="memoToVal">Everyone this policy affects</dd>
+        <dt data-i18n="memoFrom">From</dt><dd data-i18n="memoFromVal">Your government</dd>
+        <dt data-i18n="memoRe">Re</dt><dd class="re" data-i18n="memoReVal">What does this actually say?</dd>
+      </dl>
+    </div>
+    <div class="stamp" aria-hidden="true" data-i18n="stamp">Plain language review</div>
+    <div class="a11y" role="group" aria-labelledby="a11y-label">
+      <span class="a11y-label" id="a11y-label" data-i18n="readWay">Read your way</span>
+      <div class="a11y-row">
+        <div class="grp" role="group" aria-label="Text size" data-i18n-attr="aria-label:textSize">
+          <button type="button" id="text-smaller" aria-label="A− Decrease text size" data-i18n-attr="aria-label:smaller">A−</button>
+          <button type="button" id="text-reset" aria-label="Reset text size" data-i18n-attr="aria-label:resetSize">A</button>
+          <button type="button" id="text-bigger" aria-label="A+ Increase text size" data-i18n-attr="aria-label:bigger">A+</button>
+        </div>
+        <button type="button" id="toggle-contrast" aria-pressed="false"><span class="dot"></span><span data-i18n="contrast">High contrast</span></button>
+        <button type="button" id="toggle-dyslexic" aria-pressed="false"><span class="dot"></span><span data-i18n="dyslexic">Dyslexia-friendly font</span></button>
+        <button type="button" id="toggle-patriotic" aria-pressed="false"><span class="dot"></span><span data-i18n="patriotic">America 250 theme</span></button>
+        <select id="language-select" class="language-select" aria-label="Language" data-i18n-attr="aria-label:language">
+          <option value="en">English</option><option value="es">Español</option><option value="zh">简体中文</option><option value="vi">Tiếng Việt</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="america-250" aria-labelledby="a250-h">
+      <p class="kicker" data-i18n="a250kicker">July 4 · America 250</p>
+      <h2 id="a250-h" data-i18n="a250h">Democracy works better when people can understand it.</h2>
+      <p data-i18n="a250p">For the country’s 250th birthday, PlainSpeak leans into founding-document energy without losing the point: plain language is civic access.</p>
+    </section>
+
+    <p class="lead" data-i18n="lead">Paste any ordinance, public notice, or policy text. PlainSpeak scores its reading level, highlights the bureaucratic jargon, and drafts a plain-language version. Everything runs in your browser. Nothing is uploaded anywhere.</p>
+
+    <div class="input-area">
+      <label class="field-label" for="policy-input" data-i18n="policyText">Policy text</label>
+      <textarea id="policy-input" placeholder="Paste the dense policy text here, or load the example to see how it works." data-i18n-attr="placeholder:placeholder"></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="analyze-btn" data-i18n="analyze">Analyze the writing</button>
+      <button type="button" id="example-btn" data-i18n="example">Load example notice</button>
+      <button type="button" id="clear-btn" data-i18n="clear">Clear</button>
+    </div>
+    <div class="audience">
+      <div class="audience-row">
+        <label for="audience-select" data-i18n="audienceLabel">Rewrite for</label>
+        <select id="audience-select">
+          <option value="age12" data-i18n="audience12">a 12-year-old</option>
+          <option value="age16" data-i18n="audience16">a 16-year-old</option>
+          <option value="adult" selected data-i18n="audienceAdult">the general public</option>
+          <option value="college" data-i18n="audienceCollege">a college reader</option>
+          <option value="policy" data-i18n="audiencePolicy">a policymaker</option>
+        </select>
+      </div>
+      <p class="audience-help" data-i18n="audienceHelp">PlainSpeak adjusts sentence length, tone, and explanation level based on your audience.</p>
+    </div>
+    <div class="founding" role="group" aria-labelledby="founding-label">
+      <span class="founding-label" id="founding-label" data-i18n="foundingLabel">Or try a founding document</span>
+      <div class="founding-row">
+        <button type="button" class="founding-btn" data-doc="declaration" data-i18n="docDeclaration">Declaration of Independence</button>
+        <button type="button" class="founding-btn" data-doc="articles" data-i18n="docArticles">Articles of Confederation</button>
+        <button type="button" class="founding-btn" data-doc="constitution" data-i18n="docConstitution">The Constitution</button>
+        <button type="button" class="founding-btn" data-doc="emancipation" data-i18n="docEmancipation">Emancipation Proclamation</button>
+        <button type="button" class="founding-btn" data-doc="crpd" data-i18n="docCrpd">UN Disability Rights Convention</button>
+      </div>
+      <p class="founding-note" id="founding-note" hidden></p>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" id="status"></p>
+
+    <div class="results" id="results" hidden>
+      <section class="card" aria-labelledby="delta-h">
+        <h2 id="delta-h"><span class="sheet-no" aria-hidden="true">01</span><span id="delta-h-text" data-i18n="readingGrade">Reading grade: before &amp; after</span></h2>
+        <div class="delta-top">
+          <span class="delta-nums" aria-hidden="true"><span class="from" id="grade-from">—</span><span class="arrow">→</span><span class="to" id="grade-to">—</span></span>
+          <span class="delta-badge" id="delta-badge">—</span>
+        </div>
+        <div class="meter">
+          <div class="meter-track" role="img" id="meter-img" aria-label="Reading grade scale">
+            <span class="meter-span" id="meter-span"></span>
+            <span class="marker before" id="marker-before"><span class="pin" data-i18n="before">Before</span></span>
+            <span class="marker after" id="marker-after"><span class="pin" data-i18n="after">After</span></span>
+          </div>
+          <div class="meter-scale" aria-hidden="true"><span data-i18n="grade5">Grade 5</span><span>8</span><span>11</span><span>14</span><span>16+</span></div>
+        </div>
+        <p class="stakes" id="stakes"></p>
+        <p class="ease-line" id="ease-line"></p>
+        <div class="share-row">
+          <button type="button" id="share-btn" data-i18n="copyShare">Copy share link</button>
+          <span class="share-note" id="share-note"></span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="redline-h" id="redline-card">
+        <h2 id="redline-h"><span class="sheet-no" aria-hidden="true">02</span><span data-i18n="redlineHeading">Redline: every change, marked</span></h2>
+        <p class="redline-help" data-i18n="redlineHelp">Struck-through words came out. Underlined words went in. Select any mark to see why.</p>
+        <ul class="legend">
+          <li><span class="sw sw-swap" aria-hidden="true"><del>old</del> <ins>new</ins></span><span data-i18n="legendSwap">Plainer word</span></li>
+          <li><span class="sw sw-gloss" aria-hidden="true">term</span><span data-i18n="legendGloss">Kept and explained</span></li>
+          <li><span class="sw sw-watch" aria-hidden="true">!</span><span data-i18n="legendWatch">Meaning watch</span></li>
+        </ul>
+        <p class="redline-count" id="redline-count"></p>
+        <div class="redline-text" id="redline-text"></div>
+        <p class="split-note" data-i18n="splitNote">The draft below may also split long sentences and make simple passive sentences active. Those edits are not marked here.</p>
+      </section>
+
+      <section class="card" aria-labelledby="report-h" id="report-card">
+        <h2 id="report-h"><span class="sheet-no" aria-hidden="true">03</span><span data-i18n="reportHeading">Plain Language Report Card</span></h2>
+        <div class="report-top"><span class="report-score" id="report-score"></span></div>
+        <ol class="checks" id="checks"></ol>
+        <p class="report-source"><span data-i18n="reportSource">Checks adapted from the Federal Plain Language Guidelines.</span> <a href="https://centerforplainlanguage.org/learning-training/tools-training/">Center for Plain Language</a> · <a href="https://digital.gov/guides/plain-language">Digital.gov</a></p>
+        <div class="report-actions">
+          <button type="button" id="print-btn" data-i18n="printReport">Print or save as PDF</button>
+          <button type="button" id="download-btn" data-i18n="downloadReport">Download report (.md)</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="jargon-h">
+        <h2 id="jargon-h"><span class="sheet-no" aria-hidden="true">04</span><span data-i18n="jargonFound">Bureaucratic jargon we found</span></h2>
+        <ul class="jargon" id="jargon-list"></ul>
+        <p class="jargon-empty" id="jargon-empty" hidden data-i18n="jargonEmpty">No common bureaucratic jargon flagged. Nice and direct.</p>
+      </section>
+
+      <section class="card" aria-labelledby="rewrite-h">
+        <h2 id="rewrite-h"><span class="sheet-no" aria-hidden="true">05</span><span data-i18n="rewriteHeading">Plain-language first draft</span></h2>
+        <div class="rewrite-text" id="rewrite-text"></div>
+        <div class="copy-row"><button type="button" id="copy-btn" data-i18n="copyRewrite">Copy rewrite</button></div>
+        <p class="rewrite-note"><span aria-hidden="true">✎</span><span data-i18n="rewriteNote">This is an automatic first draft built from plain-language rules. Read it before you use it because a person should always check that the meaning held.</span></p>
+        <div class="chips" id="chips"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="print-keep"><strong data-i18n="howScoresBold">How it scores:</strong> <span data-i18n="howScores">Reading grade uses the Flesch-Kincaid grade-level formula. Ease uses the Flesch Reading Ease score. Jargon and rewrites come from a curated plain-language rule set.</span></p>
+    <p><strong data-i18n="privacyBold">Privacy:</strong> <span data-i18n="privacy">No server and no cookies. Your text only leaves your browser if you click "Copy share link" and send it yourself. Page visits are counted anonymously with GoatCounter.</span></p>
+    <p data-i18n="built">Built as part of a civic tech portfolio on plain-language and accessibility. Free to use and fork.</p>
+    <p data-i18n="dataVerified">Data last verified: November 2026</p>
+    <p><a href="https://github.com/meyeringn/plainspeak-policy-explainer/blob/main/methodology.md" data-i18n="methodology">How PlainSpeak works</a> · <a href="https://github.com/meyeringn/plainspeak-policy-explainer/blob/main/ACCESSIBILITY.md" data-i18n="a11yStatement">Accessibility statement</a></p>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
 <script>
-(function(){"use strict";
-var root=document.documentElement;var currentLang="en";var sizes=[15,16,18,20,23];var sizeIdx=2;var loadedFoundingDocKey=null;var results=document.getElementById("results");
-var UI={en:{skip:"Skip to the tool",eyebrow:"Civic Tech · Plain Language",title:"PlainSpeak Policy Explainer",tag:"Clear government writing is a civic access issue, not a style choice.",a11yGroup:"Reading and display settings",readWay:"Read your way",textSize:"Text size",smaller:"A− Decrease text size",resetSize:"Reset text size",bigger:"A+ Increase text size",contrast:"High contrast",dyslexic:"Dyslexia-friendly font",patriotic:"America 250 theme",language:"Language",lead:"Paste any ordinance, public notice, or policy text. PlainSpeak scores its reading level, highlights the bureaucratic jargon, and drafts a plain-language version. Everything runs in your browser. Nothing is uploaded anywhere.",policyText:"Policy text",placeholder:"Paste the dense policy text here, or load the example to see how it works.",analyze:"Analyze the writing",example:"Load example notice",clear:"Clear",audienceLabel:"Rewrite for",audience12:"a 12-year-old",audience16:"a 16-year-old",audienceAdult:"the general public",audienceCollege:"a college reader",audiencePolicy:"a policymaker",audienceHelp:"PlainSpeak adjusts sentence length, tone, and explanation level based on your audience.",foundingLabel:"Or try a founding document",docDeclaration:"Declaration of Independence",docArticles:"Articles of Confederation",docConstitution:"The Constitution",docEmancipation:"Emancipation Proclamation",docCrpd:"UN Disability Rights Convention",readingGrade:"Reading grade: before & after",before:"Before",after:"After",grade5:"Grade 5",copyShare:"Copy share link",jargonFound:"Bureaucratic jargon we found",jargonEmpty:"No common bureaucratic jargon flagged. Nice and direct.",rewriteHeading:"Plain-language first draft",copyRewrite:"Copy rewrite",rewriteNote:"This is an automatic first draft built from plain-language rules. Read it before you use it because a person should always check that the meaning held.",howScoresBold:"How it scores:",howScores:"Reading grade uses the Flesch-Kincaid grade-level formula. Ease uses the Flesch Reading Ease score. Jargon and rewrites come from a curated plain-language rule set.",privacyBold:"Privacy:",privacy:"No server and no cookies. Your text only leaves your browser if you click \"Copy share link\" and send it yourself. Page visits are counted anonymously with GoatCounter.",built:"Built as part of a civic tech portfolio on plain-language and accessibility. Free to use and fork.",dataVerified:"Data last verified: November 2026",a11yStatement:"Accessibility statement",addMore:"Add a little more text",pasteMore:"Paste at least a sentence or two so the reading-level math has something to work with.",statusMore:"Please paste at least a sentence or two of policy text first.",gradeDrop:"grade levels",alreadyPlain:"already plain",easeLabel:"Flesch Reading Ease",higherEasier:"higher = easier",words:"words",sentences:"sentences",wps:"words/sentence",jargonSwapped:"jargon terms swapped",copied:"Copied ✓",linkCopied:"Link copied ✓",shareLong:"Pasted text makes long links. Some apps may truncate it. If it does not open right, copy the text instead.",shareOk:"Anyone with this link sees the same analysis, pre-loaded.",cleared:"Cleared.",foundingNote:"excerpt. Source:",foundingWarning:"The plain-language draft below is an automatic first pass, not a legal or historical translation. Read the full original before citing it."},es:{skip:"Saltar a la herramienta",eyebrow:"Tecnología cívica · Lenguaje claro",title:"Explicador de políticas PlainSpeak",tag:"La escritura gubernamental clara es una cuestión de acceso cívico, no de estilo.",a11yGroup:"Configuración de lectura y visualización",readWay:"Lee a tu manera",textSize:"Tamaño del texto",smaller:"A− Disminuir tamaño del texto",resetSize:"Restablecer tamaño",bigger:"A+ Aumentar tamaño del texto",contrast:"Alto contraste",dyslexic:"Fuente apta para dislexia",patriotic:"Tema America 250",language:"Idioma",lead:"Pega cualquier ordenanza, aviso público o texto de política. PlainSpeak calcula su nivel de lectura, resalta la jerga burocrática y crea una versión en lenguaje claro. Todo funciona en tu navegador. No se sube nada.",policyText:"Texto de política",placeholder:"Pega aquí el texto denso, o carga el ejemplo para ver cómo funciona.",analyze:"Analizar la escritura",example:"Cargar aviso de ejemplo",clear:"Borrar",audienceLabel:"Reescribir para",audience12:"una persona de 12 años",audience16:"una persona de 16 años",audienceAdult:"el público general",audienceCollege:"una persona universitaria",audiencePolicy:"una persona que hace política pública",audienceHelp:"PlainSpeak ajusta la longitud de las frases, el tono y el nivel de explicación según la audiencia.",foundingLabel:"O prueba un documento fundacional",docDeclaration:"Declaración de Independencia",docArticles:"Artículos de la Confederación",docConstitution:"La Constitución",docEmancipation:"Proclamación de Emancipación",docCrpd:"Convención de la ONU sobre discapacidad",readingGrade:"Nivel de lectura: antes y después",before:"Antes",after:"Después",grade5:"Grado 5",copyShare:"Copiar enlace",jargonFound:"Jerga burocrática encontrada",jargonEmpty:"No se detectó jerga burocrática común. Claro y directo.",rewriteHeading:"Primer borrador en lenguaje claro",copyRewrite:"Copiar versión",rewriteNote:"Este es un primer borrador automático basado en reglas de lenguaje claro. Revísalo antes de usarlo porque una persona debe confirmar que el significado se mantuvo.",howScoresBold:"Cómo calcula:",howScores:"El nivel de lectura usa la fórmula Flesch-Kincaid. La facilidad usa Flesch Reading Ease. La jerga y las versiones claras vienen de reglas curadas.",privacyBold:"Privacidad:",privacy:"Sin servidor y sin cookies. Tu texto solo sale de tu navegador si copias y compartes el enlace. Las visitas se cuentan de forma anónima con GoatCounter.",built:"Creado como parte de un portafolio de tecnología cívica sobre lenguaje claro y accesibilidad. Gratis para usar y adaptar.",dataVerified:"Datos verificados por última vez: noviembre de 2026",a11yStatement:"Declaración de accesibilidad",addMore:"Agrega un poco más de texto",pasteMore:"Pega al menos una o dos frases para que el cálculo del nivel de lectura tenga base.",statusMore:"Pega al menos una o dos frases de texto de política primero.",gradeDrop:"grados menos",alreadyPlain:"ya está claro",easeLabel:"Facilidad de lectura Flesch",higherEasier:"más alto = más fácil",words:"palabras",sentences:"frases",wps:"palabras/frase",jargonSwapped:"términos de jerga cambiados",copied:"Copiado ✓",linkCopied:"Enlace copiado ✓",shareLong:"El texto pegado crea enlaces largos. Algunas apps pueden cortarlos. Si no abre bien, copia el texto.",shareOk:"Quien tenga el enlace verá el mismo análisis precargado.",cleared:"Borrado.",foundingNote:"extracto. Fuente:",foundingWarning:"El borrador en lenguaje claro es una primera versión automática, no una traducción legal o histórica. Lee el original completo antes de citarlo."},zh:{skip:"跳到工具",eyebrow:"公民科技 · 简明语言",title:"PlainSpeak 政策解释器",tag:"清楚的政府文字是公民参与的无障碍问题，不只是写作风格。",a11yGroup:"阅读和显示设置",readWay:"按你的方式阅读",textSize:"文字大小",smaller:"A− 减小字号",resetSize:"重置字号",bigger:"A+ 增大字号",contrast:"高对比度",dyslexic:"阅读障碍友好字体",patriotic:"七月四日主题",language:"语言",lead:"粘贴任何条例、公共通知或政策文本。PlainSpeak 会计算阅读年级，标出官僚术语，并生成简明语言版本。所有操作都在浏览器中运行，不会上传任何内容。",policyText:"政策文本",placeholder:"在这里粘贴复杂文本，或加载示例查看效果。",analyze:"分析文字",example:"加载示例通知",clear:"清除",audienceLabel:"改写给",audience12:"12 岁读者",audience16:"16 岁读者",audienceAdult:"普通公众",audienceCollege:"大学水平读者",audiencePolicy:"政策制定者",audienceHelp:"PlainSpeak 会根据受众调整句子长度、语气和解释程度。",foundingLabel:"或试试一份基础文件",docDeclaration:"独立宣言",docArticles:"邦联条例",docConstitution:"美国宪法",docEmancipation:"解放奴隶宣言",docCrpd:"联合国残障权利公约",readingGrade:"阅读年级：前后对比",before:"之前",after:"之后",grade5:"5 年级",copyShare:"复制分享链接",jargonFound:"找到的官僚术语",jargonEmpty:"没有发现常见官僚术语。清楚直接。",rewriteHeading:"简明语言初稿",copyRewrite:"复制改写",rewriteNote:"这是根据简明语言规则自动生成的初稿。使用前请人工检查，确保意思没有改变。",howScoresBold:"评分方式：",howScores:"阅读年级使用 Flesch-Kincaid 公式。易读性使用 Flesch Reading Ease。术语和改写来自人工整理的简明语言规则。",privacyBold:"隐私：",privacy:"没有服务器，也不使用 Cookie。只有当你复制并分享链接时，文本才会离开浏览器。页面访问量通过 GoatCounter 匿名统计。",built:"这是一个关于简明语言和无障碍的公民科技作品。可免费使用和改编。",dataVerified:"数据最后核实时间：2026年11月",a11yStatement:"无障碍声明",addMore:"请再添加一些文字",pasteMore:"请至少粘贴一两句话，这样阅读年级计算才有依据。",statusMore:"请先粘贴至少一两句话的政策文本。",gradeDrop:"个年级",alreadyPlain:"已经很清楚",easeLabel:"Flesch 易读性",higherEasier:"越高 = 越容易",words:"词",sentences:"句",wps:"词/句",jargonSwapped:"个术语已替换",copied:"已复制 ✓",linkCopied:"链接已复制 ✓",shareLong:"粘贴的文本会让链接很长。有些应用可能会截断。若打不开，请改为复制文本。",shareOk:"有此链接的人会看到同样的预载分析。",cleared:"已清除。",foundingNote:"节选。来源：",foundingWarning:"下面的简明语言草稿只是自动初稿，不是法律或历史翻译。引用前请阅读完整原文。"},vi:{skip:"Bỏ qua đến công cụ",eyebrow:"Công nghệ công dân · Ngôn ngữ rõ ràng",title:"Công cụ giải thích chính sách PlainSpeak",tag:"Văn bản chính quyền rõ ràng là vấn đề tiếp cận công dân, không chỉ là phong cách.",a11yGroup:"Cài đặt đọc và hiển thị",readWay:"Đọc theo cách của bạn",textSize:"Cỡ chữ",smaller:"A− Giảm cỡ chữ",resetSize:"Đặt lại cỡ chữ",bigger:"A+ Tăng cỡ chữ",contrast:"Tương phản cao",dyslexic:"Phông chữ thân thiện với chứng khó đọc",patriotic:"Chủ đề America 250",language:"Ngôn ngữ",lead:"Dán bất kỳ sắc lệnh, thông báo công cộng hoặc văn bản chính sách nào. PlainSpeak chấm mức đọc, đánh dấu thuật ngữ quan liêu và tạo bản viết bằng ngôn ngữ rõ ràng. Mọi thứ chạy trong trình duyệt. Không có gì được tải lên.",policyText:"Văn bản chính sách",placeholder:"Dán văn bản khó hiểu ở đây, hoặc tải ví dụ để xem cách hoạt động.",analyze:"Phân tích văn bản",example:"Tải thông báo mẫu",clear:"Xóa",audienceLabel:"Viết lại cho",audience12:"người 12 tuổi",audience16:"người 16 tuổi",audienceAdult:"công chúng",audienceCollege:"người đọc trình độ đại học",audiencePolicy:"người làm chính sách",audienceHelp:"PlainSpeak điều chỉnh độ dài câu, giọng văn và mức giải thích theo đối tượng đọc.",foundingLabel:"Hoặc thử một văn kiện nền tảng",docDeclaration:"Tuyên ngôn Độc lập",docArticles:"Các Điều khoản Hợp bang",docConstitution:"Hiến pháp",docEmancipation:"Tuyên ngôn Giải phóng",docCrpd:"Công ước LHQ về quyền người khuyết tật",readingGrade:"Mức đọc: trước và sau",before:"Trước",after:"Sau",grade5:"Lớp 5",copyShare:"Sao chép liên kết",jargonFound:"Thuật ngữ quan liêu tìm thấy",jargonEmpty:"Không tìm thấy thuật ngữ quan liêu phổ biến. Rõ ràng và trực tiếp.",rewriteHeading:"Bản nháp ngôn ngữ rõ ràng",copyRewrite:"Sao chép bản viết lại",rewriteNote:"Đây là bản nháp tự động dựa trên quy tắc ngôn ngữ rõ ràng. Hãy đọc lại trước khi dùng vì con người cần kiểm tra ý nghĩa có được giữ nguyên không.",howScoresBold:"Cách chấm điểm:",howScores:"Mức đọc dùng công thức Flesch-Kincaid. Độ dễ đọc dùng Flesch Reading Ease. Thuật ngữ và bản viết lại dựa trên bộ quy tắc ngôn ngữ rõ ràng.",privacyBold:"Quyền riêng tư:",privacy:"Không máy chủ, không cookie. Văn bản chỉ rời trình duyệt nếu bạn sao chép và gửi liên kết. Lượt truy cập được đếm ẩn danh bằng GoatCounter.",built:"Được xây dựng như một phần của hồ sơ công nghệ công dân về ngôn ngữ rõ ràng và khả năng tiếp cận. Miễn phí sử dụng và chỉnh sửa.",dataVerified:"Dữ liệu được xác minh lần cuối: tháng 11 năm 2026",a11yStatement:"Tuyên bố về khả năng tiếp cận",addMore:"Thêm một chút văn bản",pasteMore:"Dán ít nhất một hoặc hai câu để phép tính mức đọc có đủ dữ liệu.",statusMore:"Vui lòng dán ít nhất một hoặc hai câu văn bản chính sách trước.",gradeDrop:"cấp lớp",alreadyPlain:"đã rõ ràng",easeLabel:"Độ dễ đọc Flesch",higherEasier:"cao hơn = dễ hơn",words:"từ",sentences:"câu",wps:"từ/câu",jargonSwapped:"thuật ngữ đã thay",copied:"Đã sao chép ✓",linkCopied:"Đã sao chép liên kết ✓",shareLong:"Văn bản dán vào tạo liên kết dài. Một số ứng dụng có thể cắt bớt. Nếu mở không đúng, hãy sao chép văn bản.",shareOk:"Ai có liên kết này sẽ thấy cùng phân tích đã tải sẵn.",cleared:"Đã xóa.",foundingNote:"trích đoạn. Nguồn:",foundingWarning:"Bản nháp ngôn ngữ rõ ràng bên dưới là bản tự động đầu tiên, không phải bản dịch pháp lý hoặc lịch sử. Hãy đọc bản gốc đầy đủ trước khi trích dẫn."}};
-function t(k){return (UI[currentLang]&&UI[currentLang][k])||UI.en[k]||k}function applyLang(lang){currentLang=lang;root.lang=lang==="zh"?"zh-Hans":lang;document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});document.querySelectorAll("[data-i18n-attr]").forEach(function(el){el.getAttribute("data-i18n-attr").split(";").forEach(function(rule){var p=rule.split(":");if(p.length===2)el.setAttribute(p[0],t(p[1]));});});if(!results.hidden&&document.getElementById("policy-input").value.trim().length>=40)analyze(false)}
-function applySize(){root.style.setProperty("--base",sizes[sizeIdx]+"px")}document.getElementById("text-bigger").addEventListener("click",function(){sizeIdx=Math.min(sizes.length-1,sizeIdx+1);applySize()});document.getElementById("text-smaller").addEventListener("click",function(){sizeIdx=Math.max(0,sizeIdx-1);applySize()});document.getElementById("text-reset").addEventListener("click",function(){sizeIdx=2;applySize()});function bindToggle(id,cls){var btn=document.getElementById(id);btn.addEventListener("click",function(){var on=root.classList.toggle(cls);btn.setAttribute("aria-pressed",on?"true":"false")})}bindToggle("toggle-contrast","contrast");bindToggle("toggle-dyslexic","dyslexic");var PATRIOTIC_DEFAULT=true;if(PATRIOTIC_DEFAULT)root.classList.add("patriotic");document.getElementById("toggle-patriotic").setAttribute("aria-pressed",PATRIOTIC_DEFAULT?"true":"false");bindToggle("toggle-patriotic","patriotic");document.getElementById("language-select").addEventListener("change",function(){applyLang(this.value)});document.getElementById("audience-select").addEventListener("change",function(){if(!results.hidden)analyze(false)});
-function countSyllables(word){word=word.toLowerCase().replace(/[^a-z]/g,"");if(!word)return 0;if(word.length<=3)return 1;word=word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,"");word=word.replace(/^y/,"");var m=word.match(/[aeiouy]{1,2}/g);return m?m.length:1}function getSentences(text){var parts=text.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+|\n+/);return parts.filter(function(s){return /[a-z0-9\u00C0-\uFFFF]/i.test(s)})}function getWords(text){var m=text.match(/[A-Za-z0-9'’]+/g);return m||[]}function score(text){var sentences=getSentences(text);var words=getWords(text);var nSent=Math.max(1,sentences.length);var nWords=Math.max(1,words.length);var nSyll=0;for(var i=0;i<words.length;i++)nSyll+=countSyllables(words[i]);var wps=nWords/nSent;var spw=nSyll/nWords;var grade=0.39*wps+11.8*spw-15.59;var ease=206.835-1.015*wps-84.6*spw;return{grade:Math.max(1,grade),ease:Math.max(0,Math.min(100,ease)),words:nWords,sentences:nSent,wps:wps}}
-var SWAPS=[[/\bprovisions set forth herein\b/gi,"rules here"],[/\bprovisions set forth\b/gi,"rules"],[/\bto the maximum extent practicable\b/gi,"as much as possible"],[/\bdue to the fact that\b/gi,"because"],[/\bin the event that\b/gi,"if"],[/\bin order to\b/gi,"to"],[/\bat this point in time\b/gi,"now"],[/\bin the near future\b/gi,"soon"],[/\ba sufficient number of\b/gi,"enough"],[/\bthe majority of\b/gi,"most"],[/\bin conjunction with\b/gi,"with"],[/\bwith regard to\b/gi,"about"],[/\bwith respect to\b/gi,"about"],[/\bin accordance with\b/gi,"under"],[/\bfor the purpose of\b/gi,"for"],[/\bin the amount of\b/gi,"of"],[/\bon a daily basis\b/gi,"daily"],[/\bon a monthly basis\b/gi,"monthly"],[/\bin a timely manner\b/gi,"on time"],[/\btake into consideration\b/gi,"consider"],[/\bmake a determination\b/gi,"decide"],[/\bprovide assistance\b/gi,"help"],[/\bprior to\b/gi,"before"],[/\bsubsequent to\b/gi,"after"],[/\bin lieu of\b/gi,"instead of"],[/\bpursuant to\b/gi,"under"],[/\bprovided that\b/gi,"if"],[/\bis required to\b/gi,"must"],[/\bare required to\b/gi,"must"],[/\bshall be required to\b/gi,"must"],[/\bshall\b/gi,"must"],[/\bmay\b/gi,"can"],[/\butilize\b/gi,"use"],[/\butilization\b/gi,"use"],[/\bcommence\b/gi,"start"],[/\bcommencement\b/gi,"start"],[/\bterminate\b/gi,"end"],[/\btermination\b/gi,"end"],[/\bheretofore\b/gi,"until now"],[/\bhereinafter\b/gi,"from now on"],[/\bhereby\b/gi,""],[/\baforementioned\b/gi,"this"],[/\bnotwithstanding\b/gi,"despite"],[/\bendeavor\b/gi,"try"],[/\bfacilitate\b/gi,"help"],[/\bascertain\b/gi,"find out"],[/\bdisseminate\b/gi,"share"],[/\bdisseminating\b/gi,"sharing"],[/\bpromulgate\b/gi,"issue"],[/\bexpedite\b/gi,"speed up"],[/\brequisite\b/gi,"needed"],[/\bsufficient\b/gi,"enough"],[/\badditional\b/gi,"more"],[/\bapproximately\b/gi,"about"],[/\bindividuals\b/gi,"people"],[/\btelephonic\b/gi,"phone"],[/\bsaid\b/gi,"this"],[/\breside\b/gi,"live"],[/\bresidents?\b/gi,"people who live here"],[/\bparticipate in\b/gi,"take part in"],[/\bparticipation\b/gi,"taking part"],[/\beligible\b/gi,"able to qualify"],[/\beligibility\b/gi,"who qualifies"],[/\bsubmit\b/gi,"send"],[/\bsubmission\b/gi,"application"],[/\bapplicant\b/gi,"person applying"],[/\brecipient\b/gi,"person getting it"],[/\bbeneficiary\b/gi,"person helped"],[/\bentity\b/gi,"organization"],[/\bstakeholder\b/gi,"affected person or group"],[/\bimpacted communities\b/gi,"communities affected by this"],[/\bprioritize\b/gi,"put first"],[/\bimplement\b/gi,"carry out"],[/\bimplementation\b/gi,"putting the plan into action"],[/\bmitigate\b/gi,"reduce harm"],[/\bmitigation\b/gi,"reducing harm"],[/\badverse impacts?\b/gi,"harm"],[/\benvironmental justice communities\b/gi,"communities facing more pollution and climate harm"],[/\bfrontline communities\b/gi,"communities hit first and hardest"],[/\bresilience\b/gi,"ability to recover"],[/\badaptation measures\b/gi,"ways to prepare for change"],[/\bemissions reductions?\b/gi,"cutting pollution"],[/\bgreenhouse gas emissions\b/gi,"climate pollution"],[/\bstormwater management\b/gi,"handling rain runoff"],[/\bimpervious surface\b/gi,"hard surface that water cannot soak through"],[/\bprocurement\b/gi,"buying goods and services"],[/\brequest for proposals\b/gi,"request for bids"],[/\brfp\b/gi,"request for bids"],[/\bsolicitation\b/gi,"request"],[/\bvendor\b/gi,"company selling goods or services"],[/\bcontractor\b/gi,"hired company or worker"],[/\bdeliverables\b/gi,"things the contractor must provide"],[/\bscope of work\b/gi,"work to be done"],[/\bperformance metrics\b/gi,"ways to measure results"],[/\bcompliance\b/gi,"following the rules"],[/\bnoncompliance\b/gi,"not following the rules"],[/\benforcement action\b/gi,"official action to make someone follow the rules"],[/\badjudication\b/gi,"official decision"],[/\bappeal\b/gi,"ask for review"],[/\bvariance\b/gi,"permission to differ from the rule"],[/\bspecial exception\b/gi,"permission for a specific use"],[/\bzoning ordinance\b/gi,"local land-use rule"],[/\bland use\b/gi,"how land can be used"],[/\bsetback\b/gi,"required distance from a property line"],[/\bright[- ]of[- ]way\b/gi,"public space for streets, sidewalks, or utilities"],[/\bmultimodal\b/gi,"using more than one way to travel"],[/\btransit-oriented development\b/gi,"building near good transit"],[/\bcomplete streets\b/gi,"streets designed for everyone"],[/\bmicromobility\b/gi,"small vehicles like bikes and scooters"],[/\bparatransit\b/gi,"shared rides for disabled people who cannot use fixed-route transit"],[/\bfixed-route transit\b/gi,"regular bus, trolley, subway, or train service"],[/\bheadway\b/gi,"time between buses or trains"],[/\bstate of good repair\b/gi,"keeping the system safe and working"],[/\baccessibility\b/gi,"making places, services, and information usable by disabled people"],[/\breasonable accommodation\b/gi,"needed change that helps a disabled person take part"],[/\buniversal design\b/gi,"design that works for as many people as possible"],[/\beffective communication\b/gi,"information people can understand and use"],[/\bplain language\b/gi,"clear language"],[/\bauxiliary aids and services\b/gi,"communication supports"],[/\bundue burden\b/gi,"too difficult or costly under the law"],[/\bfundamental alteration\b/gi,"change that would alter the basic nature of a service"],[/\bprogram access\b/gi,"equal access to a public program"],[/\bpublic accommodation\b/gi,"business or place open to the public"],[/\bcivic engagement\b/gi,"taking part in public life"],[/\bpublic comment\b/gi,"comments from the public"],[/\bnotice and comment\b/gi,"public notice and a chance to respond"],[/\bquorum\b/gi,"minimum number of members needed to act"],[/\bagenda item\b/gi,"topic for the meeting"],[/\bmotion carried\b/gi,"the proposal passed"],[/\broll call vote\b/gi,"vote where each person's vote is recorded"],[/\bmail-in ballot\b/gi,"ballot sent and returned by mail"],[/\bprovisional ballot\b/gi,"backup ballot counted after eligibility is checked"],[/\bvoter registration\b/gi,"signing up to vote"],[/\bpolling place\b/gi,"place where people vote"],[/\bto wit\b/gi,"namely"],[/\bin witness whereof\b/gi,"to prove this"],[/\bknow ye that\b/gi,"know that"],[/\bby these presents\b/gi,"by this document"],[/\bthenceforward\b/gi,"from then on"],[/\bhenceforward\b/gi,"from now on"],[/\baforesaid\b/gi,"already mentioned"],[/\bwhereof\b/gi,"of which"],[/\bwhereby\b/gi,"by which"],[/\bwherein\b/gi,"in which"],[/\bherein\b/gi,"in this"],[/\bthereof\b/gi,"of it"],[/\bthereto\b/gi,"to it"],[/\btherein\b/gi,"in it"],[/\bsundry\b/gi,"various"],[/\bexpressly delegated\b/gi,"clearly given"],[/\bseverally\b/gi,"separately"],[/\bdoth\b/gi,"does"],[/\bhath\b/gi,"has"],[/\bunto\b/gi,"to"],[/\bendeavoured\b/gi,"tried"],[/\bhitherto\b/gi,"until now"],[/\ba firm league of friendship\b/gi,"a strong alliance"]];
-function findJargon(text){var found=[],seen={};SWAPS.forEach(function(pair){var m=text.match(pair[0]),replacement=pair[1];if(m&&replacement!==""){var key=m[0].toLowerCase();if(!seen[key]){seen[key]=true;found.push({term:m[0],plain:replacement})}}});return found}function breakLongSentences(text,maxWords){return text.split(/(?<=[.!?])\s+/).map(function(s){var words=s.split(/\s+/).filter(Boolean);if(words.length<=maxWords)return s;var chunks=[];while(words.length>maxWords){var cut=maxWords;for(var i=Math.min(maxWords,words.length-6);i>10;i--){if(/^(and|but|because|which|while|when|or|to)$/i.test(words[i])){cut=i;break}}while(cut>10&&/^(a|an|the|of|for|to|with|and|or|but)$/i.test(words[cut-1]))cut--;chunks.push(words.splice(0,cut).join(" ").replace(/[,;]?$/,"."));}if(words.length)chunks.push(words.join(" "));return chunks.join(" ")}).join(" ")}function targetSettings(){var v=document.getElementById("audience-select").value;return{age12:{max:16,prefix:"Here is the main idea in plain words: "},age16:{max:20,prefix:"In plain terms: "},adult:{max:24,prefix:""},college:{max:30,prefix:""},policy:{max:32,prefix:"Policy summary: "}}[v]||{max:24,prefix:""}}
-function rewrite(text){var out=text;SWAPS.forEach(function(pair){out=out.replace(pair[0],pair[1])});out=out.replace(/\s*;\s*/g,". ");out=out.replace(/\b(is|are|was|were|be|been|being)\s+([a-z]+ed)\s+by\s+([^.!?]+)/gi,function(_,be,verb,actor){return actor+" "+verb});out=out.replace(/\bwill be ([a-z]+ed)\b/gi,"will be $1");out=out.replace(/\bmake payment\b/gi,"pay").replace(/\bconduct an assessment\b/gi,"assess").replace(/\bperform a review\b/gi,"review").replace(/\bgive consideration to\b/gi,"consider").replace(/\bprovide notification\b/gi,"notify").replace(/\bmake modifications? to\b/gi,"change");var settings=targetSettings();out=breakLongSentences(out,settings.max);out=out.replace(/\s{2,}/g," ").replace(/\s+([.,])/g,"$1").replace(/\.{2,}/g,".").replace(/\bthe (this|these|that|those)\b/gi,"$1").trim();out=out.replace(/(^|[.!?]\s+)([a-z])/g,function(_,p,c){return p+c.toUpperCase()});if(settings.prefix&&out&&!out.toLowerCase().startsWith(settings.prefix.toLowerCase()))out=settings.prefix+out.charAt(0).toLowerCase()+out.slice(1);return out}
-function stakes(grade){if(grade<=6)return"Most U.S. adults can read this comfortably. This is the target zone for public-facing writing.";if(grade<=8)return"This sits around the average U.S. adult reading level, about 7th to 8th grade. Reasonable, but plainer is safer for a public notice.";if(grade<=11)return"This is written <strong>above the level at which most U.S. adults read comfortably</strong>. Many readers will skim, miss key details, or give up.";return"This is at a <strong>college reading level</strong>. It excludes a large share of adults, including many readers it is legally meant to inform."}function gradeToPct(g){return Math.max(2,Math.min(98,(g-5)/(16-5)*100))}function fmt(n){return(Math.round(n*10)/10).toFixed(1)}
-function analyze(scroll){if(scroll===undefined)scroll=true;var text=document.getElementById("policy-input").value.trim();var status=document.getElementById("status");if(text.length<40){status.textContent=t("statusMore");results.hidden=false;results.querySelectorAll("section").forEach(function(s){s.style.display="none"});var first=results.querySelector("section");first.style.display="";document.getElementById("delta-h").textContent=t("addMore");document.getElementById("grade-from").textContent="—";document.getElementById("grade-to").textContent="—";document.getElementById("delta-badge").textContent="—";document.getElementById("stakes").textContent=t("pasteMore");document.getElementById("ease-line").textContent="";return}results.querySelectorAll("section").forEach(function(s){s.style.display=""});document.getElementById("delta-h").textContent=t("readingGrade");var before=score(text);var newText=rewrite(text);var after=score(newText);document.getElementById("grade-from").textContent=fmt(before.grade);document.getElementById("grade-to").textContent=fmt(after.grade);var drop=before.grade-after.grade;document.getElementById("delta-badge").textContent=drop>=.1?"−"+fmt(drop)+" "+t("gradeDrop"):t("alreadyPlain");var pBefore=gradeToPct(before.grade),pAfter=gradeToPct(after.grade),mBefore=document.getElementById("marker-before"),mAfter=document.getElementById("marker-after"),span=document.getElementById("meter-span");mBefore.style.left=pBefore+"%";mAfter.style.left=pBefore+"%";var lo=Math.min(pBefore,pAfter),hi=Math.max(pBefore,pAfter);span.style.left=lo+"%";span.style.width=(hi-lo)+"%";document.getElementById("meter-img").setAttribute("aria-label","Reading grade dropped from grade "+fmt(before.grade)+" to grade "+fmt(after.grade)+" on a scale from 5 to 16 plus.");var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)mAfter.style.left=pAfter+"%";else requestAnimationFrame(function(){setTimeout(function(){mAfter.style.left=pAfter+"%"},60)});document.getElementById("stakes").innerHTML=stakes(before.grade);document.getElementById("ease-line").textContent=t("easeLabel")+": "+Math.round(before.ease)+" before → "+Math.round(after.ease)+" after ("+t("higherEasier")+")";var jl=document.getElementById("jargon-list"),jEmpty=document.getElementById("jargon-empty");jl.innerHTML="";var found=findJargon(text);if(found.length===0){jl.hidden=true;jEmpty.hidden=false}else{jl.hidden=false;jEmpty.hidden=true;found.forEach(function(f){var li=document.createElement("li"),term=document.createElement("span"),arrow=document.createElement("span"),plain=document.createElement("span");term.className="term";term.textContent=f.term;arrow.className="swap-arrow";arrow.textContent="→";plain.className="plain";plain.textContent=f.plain;li.appendChild(term);li.appendChild(arrow);li.appendChild(plain);jl.appendChild(li)})}document.getElementById("rewrite-text").textContent=newText;var chips=document.getElementById("chips");chips.innerHTML="";[before.words+" "+t("words"),before.sentences+" "+t("sentences"),Math.round(before.wps)+" "+t("wps"),found.length+" "+t("jargonSwapped")].forEach(function(c){var el=document.createElement("span");el.className="chip";el.textContent=c;chips.appendChild(el)});results.hidden=false;status.textContent="Analysis complete. Reading grade went from "+fmt(before.grade)+" to "+fmt(after.grade)+". "+found.length+" jargon terms flagged.";if(scroll)results.querySelector("section").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
-document.getElementById("analyze-btn").addEventListener("click",function(){analyze(true)});document.getElementById("policy-input").addEventListener("input",function(){loadedFoundingDocKey=null});document.getElementById("clear-btn").addEventListener("click",function(){document.getElementById("policy-input").value="";loadedFoundingDocKey=null;document.getElementById("founding-note").hidden=true;results.hidden=true;document.getElementById("status").textContent=t("cleared");document.getElementById("policy-input").focus()});document.getElementById("copy-btn").addEventListener("click",function(){var btn=this;if(navigator.clipboard){navigator.clipboard.writeText(document.getElementById("rewrite-text").textContent).then(function(){btn.textContent=t("copied");setTimeout(function(){btn.textContent=t("copyRewrite")},1600)})}});
-function buildShareUrl(){var url=new URL(window.location.href.split("?")[0].split("#")[0]);if(loadedFoundingDocKey)url.searchParams.set("doc",loadedFoundingDocKey);else url.searchParams.set("text",document.getElementById("policy-input").value);url.searchParams.set("audience",document.getElementById("audience-select").value);url.searchParams.set("lang",currentLang);return url.toString()}document.getElementById("share-btn").addEventListener("click",function(){var btn=this,note=document.getElementById("share-note"),link=buildShareUrl(),longLink=!loadedFoundingDocKey&&document.getElementById("policy-input").value.length>1800;function done(copied){btn.textContent=copied?t("linkCopied"):t("copyShare");note.textContent=longLink?t("shareLong"):t("shareOk");if(copied)setTimeout(function(){btn.textContent=t("copyShare")},1800)}if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){done(true)},function(){done(false);note.textContent=link})}else{done(false);note.textContent=link}});
-var EXAMPLE="Pursuant to the provisions set forth herein, the Department shall endeavor to facilitate the commencement of construction activities within the aforementioned transit corridor. Notwithstanding any prior notifications that may have been disseminated, residents are hereby advised that, in the event that inclement weather conditions materialize, the aforementioned project timeline may be subject to modification without additional notice. In order to ascertain the current status of said project, individuals are required to utilize the online portal in conjunction with the telephonic helpline, which shall be available on a daily basis for the purpose of disseminating updated information to the maximum extent practicable.";document.getElementById("example-btn").addEventListener("click",function(){document.getElementById("policy-input").value=EXAMPLE;loadedFoundingDocKey=null;document.getElementById("founding-note").hidden=true;analyze(true)});
-var FOUNDING_DOCS={declaration:{title:"Declaration of Independence (1776)",source:"National Archives, archives.gov/founding-docs/declaration-transcript",text:"We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness. He has abdicated Government here, by declaring us out of his Protection and waging War against us. We, therefore, the Representatives of the united States of America, in General Congress, Assembled, do, in the Name, and by Authority of the good People of these Colonies, solemnly publish and declare, That these United Colonies are, and of Right ought to be Free and Independent States."},articles:{title:"Articles of Confederation (1777)",source:"National Archives, archives.gov/milestone-documents/articles-of-confederation",text:"Article II. Each state retains its sovereignty, freedom and independence, and every Power, Jurisdiction and right, which is not by this confederation expressly delegated to the United States, in Congress assembled. Article III. The said states hereby severally enter into a firm league of friendship with each other, for their common defence, the security of their Liberties, and their mutual and general welfare."},constitution:{title:"The Constitution of the United States (1787), Preamble & Article I, Section 8",source:"National Archives, archives.gov/founding-docs/constitution-transcript",text:"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America. The Congress shall have Power To lay and collect Taxes, Duties, Imposts and Excises, to pay the Debts and provide for the common Defence and general Welfare of the United States."},emancipation:{title:"Emancipation Proclamation (1863)",source:"National Archives, archives.gov/exhibits/featured-documents/emancipation-proclamation/transcript.html",text:"Whereas, on the twenty-second day of September, in the year of our Lord one thousand eight hundred and sixty-two, a proclamation was issued by the President of the United States, containing, among other things, the following, to wit: That on the first day of January, in the year of our Lord one thousand eight hundred and sixty-three, all persons held as slaves within any State or designated part of a State shall be then, thenceforward, and forever free."},crpd:{title:"United Nations Convention on the Rights of Persons with Disabilities (2006)",source:"UN OHCHR, Convention on the Rights of Persons with Disabilities, Article 1 and Article 9",text:"The purpose of the present Convention is to promote, protect and ensure the full and equal enjoyment of all human rights and fundamental freedoms by all persons with disabilities, and to promote respect for their inherent dignity. Persons with disabilities include those who have long-term physical, mental, intellectual or sensory impairments which, in interaction with various barriers, may hinder their full and effective participation in society on an equal basis with others. To enable persons with disabilities to live independently and participate fully in all aspects of life, States Parties shall take appropriate measures to ensure access to the physical environment, to transportation, to information and communications, including information and communications technologies and systems, and to other facilities and services open or provided to the public."}};
-document.querySelectorAll(".founding-btn").forEach(function(btn){btn.addEventListener("click",function(){loadFoundingDoc(btn.getAttribute("data-doc"))})});function loadFoundingDoc(key){var doc=FOUNDING_DOCS[key];if(!doc)return false;document.getElementById("policy-input").value=doc.text;loadedFoundingDocKey=key;var note=document.getElementById("founding-note");note.hidden=false;note.innerHTML="<strong>"+doc.title+"</strong> — "+t("foundingNote")+" "+doc.source+". "+t("foundingWarning");analyze(true);return true}
-(function resolveSharedLink(){var params=new URLSearchParams(window.location.search),sharedText=params.get("text"),sharedDoc=params.get("doc"),sharedLang=params.get("lang"),sharedAudience=params.get("audience");if(sharedLang&&UI[sharedLang]){document.getElementById("language-select").value=sharedLang;applyLang(sharedLang)}else applyLang("en");if(sharedAudience)document.getElementById("audience-select").value=sharedAudience;if(sharedText){document.getElementById("policy-input").value=sharedText;loadedFoundingDocKey=null;analyze(false)}else if(sharedDoc)loadFoundingDoc(sharedDoc)})();
+(function () {
+  "use strict";
+  var E = window.PlainSpeakEngine;
+  var UI = window.PLAINSPEAK_UI;
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var results = $("results");
+  var input = $("policy-input");
+  var currentLang = "en";
+  var sizes = [15, 16, 18, 20, 23];
+  var sizeIdx = 2;
+  var loadedFoundingDocKey = null;
+  var last = null; // last analysis, used by the report download
+
+  function t(k) { return (UI[currentLang] && UI[currentLang][k]) || UI.en[k] || k; }
+  function tf(k, vars) {
+    return t(k).replace(/\{(\w+)\}/g, function (_, v) { return vars && vars[v] !== undefined ? vars[v] : ""; });
+  }
+  function fmt(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- Language ---------- */
+  function applyLang(lang) {
+    currentLang = UI[lang] ? lang : "en";
+    root.lang = currentLang === "zh" ? "zh-Hans" : currentLang;
+    document.querySelectorAll("[data-i18n]").forEach(function (node) {
+      var key = node.getAttribute("data-i18n");
+      node.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach(function (node) {
+      node.getAttribute("data-i18n-attr").split(";").forEach(function (rule) {
+        var p = rule.split(":");
+        if (p.length === 2) node.setAttribute(p[0], t(p[1]));
+      });
+    });
+    if (!results.hidden && input.value.trim().length >= 40) analyze(false);
+  }
+
+  /* ---------- Reading supports ---------- */
+  function applySize() { root.style.setProperty("--base", sizes[sizeIdx] + "px"); }
+  $("text-bigger").addEventListener("click", function () { sizeIdx = Math.min(sizes.length - 1, sizeIdx + 1); applySize(); });
+  $("text-smaller").addEventListener("click", function () { sizeIdx = Math.max(0, sizeIdx - 1); applySize(); });
+  $("text-reset").addEventListener("click", function () { sizeIdx = 2; applySize(); });
+  function bindToggle(id, cls) {
+    var btn = $(id);
+    btn.addEventListener("click", function () {
+      var on = root.classList.toggle(cls);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  bindToggle("toggle-contrast", "contrast");
+  bindToggle("toggle-dyslexic", "dyslexic");
+  bindToggle("toggle-patriotic", "patriotic");
+  $("language-select").addEventListener("change", function () { applyLang(this.value); });
+  $("audience-select").addEventListener("change", function () { if (!results.hidden) analyze(false); });
+
+  /* ---------- Rendering ---------- */
+  function stakes(grade) {
+    if (grade <= 6) return t("stakes6");
+    if (grade <= 8) return t("stakes8");
+    if (grade <= 11) return t("stakes11");
+    return t("stakes12");
+  }
+  function gradeToPct(g) { return Math.max(2, Math.min(98, (g - 5) / (16 - 5) * 100)); }
+
+  var noteSeq = 0;
+  function renderRedline(text) {
+    var box = $("redline-text");
+    box.textContent = "";
+    var segs = E.segment(text);
+    var changes = 0, watches = 0;
+    segs.forEach(function (s) {
+      if (s.type === "text") { box.appendChild(document.createTextNode(s.value)); return; }
+      changes++;
+      if (s.watch) watches++;
+      var wrap = el("span", "chg " + s.kind + (s.watch ? " watch" : ""));
+      var btn = el("button", "chg-btn");
+      btn.type = "button";
+      var noteId = "chg-note-" + (++noteSeq);
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", noteId);
+      if (s.kind === "gloss") {
+        var kept = el("span", "kept");
+        kept.appendChild(el("span", "sr-only", t("explained") + " "));
+        kept.appendChild(document.createTextNode(s.orig));
+        btn.appendChild(kept);
+        var gl = el("ins");
+        gl.textContent = "(" + s.plain + ")";
+        btn.appendChild(gl);
+      } else {
+        var del = el("del");
+        del.appendChild(el("span", "sr-only", t("removed") + " "));
+        del.appendChild(document.createTextNode(s.orig));
+        btn.appendChild(del);
+        if (s.plain) {
+          var ins = el("ins");
+          ins.appendChild(el("span", "sr-only", t("added") + " "));
+          ins.appendChild(document.createTextNode(s.plain));
+          btn.appendChild(ins);
+        }
+        if (s.watch) {
+          var flag = el("span", "flag", "!");
+          flag.setAttribute("aria-hidden", "true");
+          btn.appendChild(flag);
+          btn.appendChild(el("span", "sr-only", " (" + t("legendWatch") + ")"));
+        }
+      }
+      var note = el("span", "chg-note", s.watch ? s.note : (s.kind === "gloss" ? t("whyGloss") : t("whySwap")));
+      note.id = noteId;
+      note.hidden = true;
+      // Legal-weight notes are written in English; label them so screen readers switch voice.
+      if (s.watch && currentLang !== "en") note.lang = "en";
+      btn.addEventListener("click", function () {
+        var open = note.hidden;
+        note.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      wrap.appendChild(btn);
+      wrap.appendChild(note);
+      box.appendChild(wrap);
+    });
+    $("redline-count").textContent = changes ? tf("redlineCount", { n: changes, w: watches }) : t("redlineNone");
+    return { changes: changes, watches: watches };
+  }
+
+  function checkValue(c) {
+    var key = "val_" + c.id;
+    return tf(key, { v: c.value, x: c.extra });
+  }
+
+  function renderReport(text) {
+    var rc = E.reportCard(text);
+    $("report-score").textContent = tf("reportScore", { p: rc.passed, t: rc.total });
+    var list = $("checks");
+    list.textContent = "";
+    rc.checks.forEach(function (c) {
+      var li = el("li", c.pass ? "pass" : "fail");
+      var box = el("span", "box", c.pass ? "✓" : "✗");
+      box.setAttribute("aria-hidden", "true");
+      var body = el("span");
+      body.appendChild(el("span", "check-label", t("check_" + c.id)));
+      body.appendChild(el("span", "check-val", checkValue(c)));
+      li.appendChild(box);
+      li.appendChild(body);
+      li.appendChild(el("span", "verdict", c.pass ? t("met") : t("needsWork")));
+      list.appendChild(li);
+    });
+    return rc;
+  }
+
+  function showTooShort() {
+    $("status").textContent = t("statusMore");
+    results.hidden = false;
+    results.querySelectorAll("section").forEach(function (s, i) { s.style.display = i === 0 ? "" : "none"; });
+    $("delta-h-text").textContent = t("addMore");
+    $("grade-from").textContent = "—";
+    $("grade-to").textContent = "—";
+    $("delta-badge").textContent = "—";
+    $("stakes").textContent = t("pasteMore");
+    $("ease-line").textContent = "";
+  }
+
+  function analyze(scroll) {
+    if (scroll === undefined) scroll = true;
+    var text = input.value.trim();
+    if (text.length < 40) { showTooShort(); return; }
+    results.querySelectorAll("section").forEach(function (s) { s.style.display = ""; });
+    $("delta-h-text").textContent = t("readingGrade");
+
+    var audience = $("audience-select").value;
+    var before = E.score(text);
+    var newText = E.rewrite(text, audience);
+    var after = E.score(newText);
+
+    $("grade-from").textContent = fmt(before.grade);
+    $("grade-to").textContent = fmt(after.grade);
+    var drop = before.grade - after.grade;
+    $("delta-badge").textContent = drop >= 0.1 ? "−" + fmt(drop) + " " + t("gradeDrop") : t("alreadyPlain");
+
+    var pBefore = gradeToPct(before.grade), pAfter = gradeToPct(after.grade);
+    var mBefore = $("marker-before"), mAfter = $("marker-after"), span = $("meter-span");
+    mBefore.style.left = pBefore + "%";
+    mAfter.style.left = pBefore + "%";
+    var lo = Math.min(pBefore, pAfter), hi = Math.max(pBefore, pAfter);
+    span.style.left = lo + "%";
+    span.style.width = (hi - lo) + "%";
+    $("meter-img").setAttribute("aria-label", tf("meterLabel", { b: fmt(before.grade), a: fmt(after.grade) }));
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) mAfter.style.left = pAfter + "%";
+    else requestAnimationFrame(function () { setTimeout(function () { mAfter.style.left = pAfter + "%"; }, 60); });
+
+    $("stakes").textContent = stakes(before.grade);
+    $("ease-line").textContent = tf("easeLine", { label: t("easeLabel"), b: Math.round(before.ease), a: Math.round(after.ease), hint: t("higherEasier") });
+
+    renderRedline(text);
+    var rc = renderReport(text);
+
+    var jl = $("jargon-list"), jEmpty = $("jargon-empty");
+    jl.textContent = "";
+    var found = E.findJargon(text);
+    if (!found.length) { jl.hidden = true; jEmpty.hidden = false; }
+    else {
+      jl.hidden = false; jEmpty.hidden = true;
+      found.forEach(function (f) {
+        var li = el("li");
+        li.appendChild(el("span", "term", f.term));
+        var arrow = el("span", "swap-arrow", "→");
+        arrow.setAttribute("aria-hidden", "true");
+        li.appendChild(arrow);
+        li.appendChild(el("span", "plain", f.plain || "—"));
+        if (f.kind === "gloss") li.appendChild(el("span", "tag-pill gloss", t("tagGloss")));
+        if (f.watch) li.appendChild(el("span", "tag-pill watch", t("tagWatch")));
+        jl.appendChild(li);
+      });
+    }
+
+    $("rewrite-text").textContent = newText;
+    var chips = $("chips");
+    chips.textContent = "";
+    [before.words + " " + t("words"), before.sentences + " " + t("sentences"), Math.round(before.wps) + " " + t("wps"), found.length + " " + t("jargonSwapped")]
+      .forEach(function (c) { chips.appendChild(el("span", "chip", c)); });
+
+    last = { text: text, rewrite: newText, before: before, after: after, found: found, rc: rc };
+    results.hidden = false;
+    $("status").textContent = tf("statusDone", { b: fmt(before.grade), a: fmt(after.grade), n: found.length, p: rc.passed, t: rc.total });
+    if (scroll) results.querySelector("section").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  /* ---------- Report download ---------- */
+  function reportMarkdown() {
+    if (!last) return "";
+    var L = [];
+    L.push("# " + t("reportTitle"));
+    L.push("");
+    L.push("**" + t("readingGrade") + ":** " + fmt(last.before.grade) + " → " + fmt(last.after.grade));
+    L.push("");
+    L.push("## " + t("reportHeading") + " — " + tf("reportScore", { p: last.rc.passed, t: last.rc.total }));
+    last.rc.checks.forEach(function (c) {
+      L.push("- [" + (c.pass ? "x" : " ") + "] " + t("check_" + c.id) + " — " + checkValue(c));
+    });
+    L.push("");
+    L.push("## " + t("reportFlagged"));
+    last.found.forEach(function (f) {
+      L.push("- **" + f.term + "** → " + (f.plain || "—") + (f.kind === "gloss" ? " (" + t("tagGloss") + ")" : "") + (f.watch ? " ⚠ " + f.note : ""));
+    });
+    L.push("");
+    L.push("## " + t("reportOriginal"));
+    L.push("");
+    L.push(last.text.split(/\n/).map(function (x) { return "> " + x; }).join("\n"));
+    L.push("");
+    L.push("## " + t("reportDraft"));
+    L.push("");
+    L.push(last.rewrite);
+    L.push("");
+    L.push("---");
+    L.push(t("reportNote") + " " + location.origin + location.pathname);
+    return L.join("\n");
+  }
+  $("download-btn").addEventListener("click", function () {
+    var blob = new Blob([reportMarkdown()], { type: "text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "plainspeak-report.md";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  $("print-btn").addEventListener("click", function () { window.print(); });
+
+  /* ---------- Buttons ---------- */
+  $("analyze-btn").addEventListener("click", function () { analyze(true); });
+  input.addEventListener("input", function () { loadedFoundingDocKey = null; });
+  $("clear-btn").addEventListener("click", function () {
+    input.value = "";
+    loadedFoundingDocKey = null;
+    $("founding-note").hidden = true;
+    results.hidden = true;
+    $("status").textContent = t("cleared");
+    input.focus();
+  });
+  $("copy-btn").addEventListener("click", function () {
+    var btn = this;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText($("rewrite-text").textContent).then(function () {
+      btn.textContent = t("copied");
+      setTimeout(function () { btn.textContent = t("copyRewrite"); }, 1600);
+    });
+  });
+
+  /* ---------- Share links ---------- */
+  function buildShareUrl() {
+    var url = new URL(window.location.href.split("?")[0].split("#")[0]);
+    if (loadedFoundingDocKey) url.searchParams.set("doc", loadedFoundingDocKey);
+    else url.searchParams.set("text", input.value);
+    url.searchParams.set("audience", $("audience-select").value);
+    url.searchParams.set("lang", currentLang);
+    return url.toString();
+  }
+  $("share-btn").addEventListener("click", function () {
+    var btn = this, note = $("share-note"), link = buildShareUrl();
+    var longLink = !loadedFoundingDocKey && input.value.length > 1800;
+    function done(copied) {
+      btn.textContent = copied ? t("linkCopied") : t("copyShare");
+      note.textContent = longLink ? t("shareLong") : t("shareOk");
+      if (copied) setTimeout(function () { btn.textContent = t("copyShare"); }, 1800);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); note.textContent = link; });
+    else { done(false); note.textContent = link; }
+  });
+
+  /* ---------- Examples ---------- */
+  var EXAMPLE = "Pursuant to the provisions set forth herein, the Department shall endeavor to facilitate the commencement of construction activities within the aforementioned transit corridor. Notwithstanding any prior notifications that may have been disseminated, residents are hereby advised that, in the event that inclement weather conditions materialize, the aforementioned project timeline may be subject to modification without additional notice. In order to ascertain the current status of said project, individuals are required to utilize the online portal in conjunction with the telephonic helpline, which shall be available on a daily basis for the purpose of disseminating updated information to the maximum extent practicable.";
+  var FOUNDING_DOCS = {declaration:{title:"Declaration of Independence (1776)",source:"National Archives, archives.gov/founding-docs/declaration-transcript",text:"We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness. He has abdicated Government here, by declaring us out of his Protection and waging War against us. We, therefore, the Representatives of the united States of America, in General Congress, Assembled, do, in the Name, and by Authority of the good People of these Colonies, solemnly publish and declare, That these United Colonies are, and of Right ought to be Free and Independent States."},articles:{title:"Articles of Confederation (1777)",source:"National Archives, archives.gov/milestone-documents/articles-of-confederation",text:"Article II. Each state retains its sovereignty, freedom and independence, and every Power, Jurisdiction and right, which is not by this confederation expressly delegated to the United States, in Congress assembled. Article III. The said states hereby severally enter into a firm league of friendship with each other, for their common defence, the security of their Liberties, and their mutual and general welfare."},constitution:{title:"The Constitution of the United States (1787), Preamble & Article I, Section 8",source:"National Archives, archives.gov/founding-docs/constitution-transcript",text:"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America. The Congress shall have Power To lay and collect Taxes, Duties, Imposts and Excises, to pay the Debts and provide for the common Defence and general Welfare of the United States."},emancipation:{title:"Emancipation Proclamation (1863)",source:"National Archives, archives.gov/exhibits/featured-documents/emancipation-proclamation/transcript.html",text:"Whereas, on the twenty-second day of September, in the year of our Lord one thousand eight hundred and sixty-two, a proclamation was issued by the President of the United States, containing, among other things, the following, to wit: That on the first day of January, in the year of our Lord one thousand eight hundred and sixty-three, all persons held as slaves within any State or designated part of a State shall be then, thenceforward, and forever free."},crpd:{title:"United Nations Convention on the Rights of Persons with Disabilities (2006)",source:"UN OHCHR, Convention on the Rights of Persons with Disabilities, Article 1 and Article 9",text:"The purpose of the present Convention is to promote, protect and ensure the full and equal enjoyment of all human rights and fundamental freedoms by all persons with disabilities, and to promote respect for their inherent dignity. Persons with disabilities include those who have long-term physical, mental, intellectual or sensory impairments which, in interaction with various barriers, may hinder their full and effective participation in society on an equal basis with others. To enable persons with disabilities to live independently and participate fully in all aspects of life, States Parties shall take appropriate measures to ensure access to the physical environment, to transportation, to information and communications, including information and communications technologies and systems, and to other facilities and services open or provided to the public."}};
+
+  $("example-btn").addEventListener("click", function () {
+    input.value = EXAMPLE;
+    loadedFoundingDocKey = null;
+    $("founding-note").hidden = true;
+    analyze(true);
+  });
+  document.querySelectorAll(".founding-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { loadFoundingDoc(btn.getAttribute("data-doc")); });
+  });
+  function loadFoundingDoc(key) {
+    var doc = FOUNDING_DOCS[key];
+    if (!doc) return false;
+    input.value = doc.text;
+    loadedFoundingDocKey = key;
+    var note = $("founding-note");
+    note.hidden = false;
+    note.textContent = "";
+    note.appendChild(el("strong", "", doc.title));
+    note.appendChild(document.createTextNode(" — " + t("foundingNote") + " " + doc.source + ". " + t("foundingWarning")));
+    analyze(true);
+    return true;
+  }
+
+  /* ---------- Shared links on load ---------- */
+  (function resolveSharedLink() {
+    var params = new URLSearchParams(window.location.search);
+    var sharedLang = params.get("lang"), sharedAudience = params.get("audience");
+    if (sharedLang && UI[sharedLang]) { $("language-select").value = sharedLang; applyLang(sharedLang); }
+    else applyLang("en");
+    if (sharedAudience && E.AUDIENCES[sharedAudience]) $("audience-select").value = sharedAudience;
+    var sharedText = params.get("text"), sharedDoc = params.get("doc");
+    if (sharedText) { input.value = sharedText; loadedFoundingDocKey = null; analyze(false); }
+    else if (sharedDoc) loadFoundingDoc(sharedDoc);
+  })();
 })();
 </script>
 <!-- Anonymous visit counting (GoatCounter): no cookies, page path only, never form input or query strings -->

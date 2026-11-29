@@ -1,223 +1,100 @@
 # PlainSpeak Policy Explainer
 
-**A free, browser-only civic accessibility tool that explains public policy in plain language, scores reading difficulty, identifies bureaucratic jargon, and helps more people understand the laws that affect their lives.**
-
-**Data last verified:** November 2026
+**A free, browser-only civic accessibility tool. Paste any public policy text and PlainSpeak scores its reading level, marks up every piece of bureaucratic jargon like an editor's red pen, grades it against the federal plain-language guidelines, and drafts a plainer version.**
 
 🔗 **Live tool:** https://meyeringn.github.io/plainspeak-policy-explainer/
 
-![No backend](https://img.shields.io/badge/backend-none-1C5C54)
-![Privacy](https://img.shields.io/badge/data-stays%20in%20your%20browser-1C5C54)
-![Accessibility](https://img.shields.io/badge/built%20for-screen%20readers%20%26%20dyslexia-1C5C54)
+![No backend](https://img.shields.io/badge/backend-none-1D232B)
+![Privacy](https://img.shields.io/badge/data-stays%20in%20your%20browser-1D232B)
+![Accessibility](https://img.shields.io/badge/built%20for-screen%20readers%20%26%20dyslexia-1D232B)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+**Data last verified:** November 2026
+
 ---
-Why this exists
 
-Government can’t be truly accessible if people can’t understand what it writes.
+## Why this exists
 
-Most U.S. adults read comfortably around a 7th or 8th grade reading level, yet many ordinances, agency policies, legal notices, and public documents are written several grades above that. The people these documents are intended to inform are often the ones most likely to struggle reading them.
+Government can't be truly accessible if people can't understand what it writes.
 
-That isn’t a literacy problem.
+Most U.S. adults read comfortably around a 7th or 8th grade level, yet many ordinances, agency policies, legal notices, and public documents are written several grades above that. The people these documents are meant to inform are often the ones most likely to struggle to read them.
 
-It’s a communication problem.
+That isn't a literacy problem. It's a communication problem.
 
 PlainSpeak treats plain language as civic infrastructure. Clear writing helps Disabled people, people learning English, older adults, students, busy parents, and honestly anyone trying to understand how government affects their daily life.
 
-The goal isn’t to replace official documents.
+The goal isn't to replace official documents. It's to make them understandable.
 
-It’s to make them understandable.
+## What it does
 
-⸻
+**📊 Reading grade, before and after.** Flesch-Kincaid Grade Level and Flesch Reading Ease, with a plain statement of who the original text shuts out.
 
-Features
+**🖍 Redline view.** Your original text, marked up the way an editor would: removed words struck through in red, plain words written in. Select any mark to see why it changed. Screen readers hear "Removed" and "Added" for every edit.
 
-📖 Plain-language rewrites
+**⚠️ Meaning watch.** Words with legal weight (*shall*, *provided that*, *notwithstanding*, *hereby*) are circled so a person checks that the plain version still means the same thing.
 
-Generate a simpler first draft while preserving the original meaning whenever possible.
+**📘 Keep and explain.** Real terms you'll meet again in the process, like *paratransit*, *reasonable accommodation*, *variance*, or *provisional ballot*, are kept and explained the first time instead of erased.
 
-📊 Reading level analysis
+**✅ Plain Language Report Card.** Eight checks adapted from the Federal Plain Language Guidelines: reading grade, sentence length, long sentences, passive voice, jargon density, hidden verbs, talking to the reader as "you," and "must" instead of "shall." Print it, save it as a PDF, or download it as Markdown to attach to a public comment.
 
-Measures documents using:
+**✍️ Plain-language first draft.** Rule-based, not AI. Adjusts for five audiences, from a 12-year-old to a policymaker.
 
-* Flesch-Kincaid Grade Level
-* Flesch Reading Ease
+**🌎 Four languages.** The interface is in English, Español, 简体中文, and Tiếng Việt, four of Philadelphia's most widely spoken languages. (The text it analyzes must be English.)
 
-and visualizes how much simpler the rewritten version becomes.
+**♿ Read your way.** Dyslexia-friendly font, high contrast, text resizing, keyboard access, screen reader announcements, reduced motion, and skip navigation.
 
-🏛 Expanded government jargon dictionary
+**📜 Founding documents.** Try the Declaration of Independence, Articles of Confederation, Constitution, Emancipation Proclamation, or the UN Convention on the Rights of Persons with Disabilities (CRPD). The America 250 theme is still available as a toggle.
 
-Detects and explains dozens of common government, legal, transportation, environmental, procurement, disability, and historical legal terms, replacing them with everyday language.
+**🔗 Share links.** Copy a link that reloads the same analysis.
 
-🌎 Multilingual interface
+## Everything stays in your browser
 
-PlainSpeak’s interface is available in:
+There is no server, no tracking cookies, no API, and no AI model running anywhere. Page visits are counted anonymously with GoatCounter (page path only, never your text). Your text only leaves your device if you copy a share link and send it yourself.
 
-* English
-* Español
-* 简体中文
-* Tiếng Việt
-
-These represent four of Philadelphia’s most widely spoken languages.
-
-♿ Accessibility-first design
-
-Built with accessibility from the beginning, including:
-
-* Dyslexia-friendly font
-* High contrast mode
-* Adjustable text size
-* Keyboard accessibility
-* Screen reader announcements
-* Reduced-motion support
-* Skip navigation
-* Semantic HTML throughout
-
-📜 Historic document explorer
-
-Instantly analyze excerpts from:
-
-* Declaration of Independence
-* Articles of Confederation
-* United States Constitution
-* Emancipation Proclamation
-* United Nations Convention on the Rights of Persons with Disabilities (CRPD)
-
-See how the reading level of historic legal writing compares with modern government documents.
-
-🔗 Shareable analyses
-
-Copy a shareable URL containing either:
-
-* your pasted text
-* or one of the included historical documents
-
-to reproduce the same analysis.
-
-⸻
-
-Everything stays in your browser
-
-PlainSpeak is entirely client-side.
-
-There is:
-
-* no server
-* no tracking cookies (page visits are counted anonymously with GoatCounter)
-* no analytics
-* no API
-* no AI model running remotely
-
-Nothing leaves your device unless you deliberately copy or share it.
-
-⸻
-
-How it works
+## How it works
 
 1. Open the live site.
-2. Paste any ordinance, policy, regulation, agenda, or legal notice.
-3. Or choose one of the included historical documents.
-4. Click Analyze.
-5. Review:
-    * reading level
-    * jargon explanations
-    * plain-language rewrite
-    * accessibility score improvements
+2. Paste any ordinance, policy, regulation, agenda, or legal notice, or choose a founding document.
+3. Select **Analyze the writing**.
+4. Read the five sheets: reading grade, redline, report card, jargon list, and first draft.
 
-⸻
+See [methodology.md](methodology.md) for the formulas, the rule types, and the report card thresholds.
 
-Reading methodology
+## Files
 
-Reading difficulty is calculated using:
+| File | What it holds |
+|---|---|
+| `index.html` | The page: layout, styles, and the code that draws results |
+| `engine.js` | Scoring, the plain-language rules, the redline, and the report card. No DOM, no network. |
+| `i18n.js` | Every interface string in four languages |
+| `tests/engine.test.js` | Tests for the engine |
+| `AGENTS.md` | Ground rules for anyone, human or AI, changing this repo |
 
-* Flesch-Kincaid Grade Level
-* Flesch Reading Ease
+No frameworks, no build step, no dependencies. Hosted on GitHub Pages.
 
-Plain-language rewrites use a curated rules engine rather than an AI service. The dictionary now includes modern bureaucratic language alongside historical legal terminology frequently found in founding documents.
+## Run the tests
 
-See METHODOLOGY.md for details.
+You need Node.js 18 or newer. Nothing to install.
 
-⸻
+```bash
+node --test tests/*.test.js
+```
 
-Included historical documents
+The tests also run on every pull request through GitHub Actions. They guard promises the tool makes to readers: "may" keeps its meaning, "she said" is never changed, replacements are never rewritten twice, explanations never get split in half, and every rule uses identity-first language.
 
-Representative excerpts are included from public-domain sources.
+## Roadmap
 
-* Declaration of Independence
-* Articles of Confederation
-* Constitution of the United States
-* Emancipation Proclamation
-* United Nations Convention on the Rights of Persons with Disabilities
+- Spanish-language analysis (rules and scoring, not just the interface)
+- Side-by-side comparison of two versions of a document
+- A local government document library
+- A browser extension for public policy websites
 
-These excerpts are intended for educational comparison.
+## Part of a civic technology portfolio
 
-The rewritten versions should never be treated as legal or historical replacements for the original texts.
+PlainSpeak is one of several open-source civic technology projects focused on accessibility, disability justice, climate resilience, and democratic participation, including CanopyWatch, FloodRisk Philly, Transit Carbon Calculator, and UpLift. More at https://github.com/meyeringn.
 
-⸻
+## License
 
-Technology
-
-A single index.html file.
-
-No frameworks.
-
-No build step.
-
-No installation.
-
-No dependencies.
-
-No backend.
-
-Hosted on GitHub Pages.
-
-Fork it, customize the jargon dictionary, add your own historic documents, or adapt it for your city or organization.
-
-⸻
-
-Roadmap
-
-Future ideas include:
-
-* additional languages
-* downloadable plain-language reports
-* side-by-side comparison view
-* audience-specific rewrites (student, policymaker, general public)
-* readability trends across multiple documents
-* local government document library
-* browser extension for public policy websites
-
-⸻
-
-Part of a civic technology portfolio
-
-PlainSpeak is one of several open-source civic technology projects focused on accessibility, disability justice, climate resilience, and democratic participation.
-
-Other projects include:
-
-* CanopyWatch
-* FloodRisk Philly
-* Transit Carbon Calculator
-* UpLift
-
-More projects:
-
-https://github.com/meyeringn
-
-⸻
-
-License
-
-MIT.
-
-Use it.
-
-Fork it.
-
-Improve it.
-
-Clear government communication should belong to everyone.
-
-⸻
+MIT. Use it. Fork it. Improve it. Clear government communication should belong to everyone.
 
 Built in Philadelphia.

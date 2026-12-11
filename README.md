@@ -1,5 +1,7 @@
 # PlainSpeak Policy Explainer
 
+[![Tests](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/tests.yml/badge.svg)](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/tests.yml) [![Accessibility check](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/plainspeak-policy-explainer/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/plainspeak-policy-explainer) [![License](https://img.shields.io/github/license/meyeringn/plainspeak-policy-explainer)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/plainspeak-policy-explainer?label=release)](https://github.com/meyeringn/plainspeak-policy-explainer/releases/latest)
+
 **A free, browser-only civic accessibility tool. Paste any public policy text and PlainSpeak scores its reading level, marks up every piece of bureaucratic jargon like an editor's red pen, grades it against the federal plain-language guidelines, and drafts a plainer version.**
 
 🔗 **Live tool:** https://meyeringn.github.io/plainspeak-policy-explainer/
@@ -7,7 +9,6 @@
 ![No backend](https://img.shields.io/badge/backend-none-1D232B)
 ![Privacy](https://img.shields.io/badge/data-stays%20in%20your%20browser-1D232B)
 ![Accessibility](https://img.shields.io/badge/built%20for-screen%20readers%20%26%20dyslexia-1D232B)
-![License](https://img.shields.io/badge/license-MIT-blue)
 
 **Data last verified:** November 2026
 

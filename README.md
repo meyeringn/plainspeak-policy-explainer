@@ -1,5 +1,7 @@
 # PlainSpeak Policy Explainer
 
+> **This project is archived (December 2026).** The tool still works, and nothing you paste leaves your browser, but it's no longer being updated.
+
 [![Tests](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/tests.yml/badge.svg)](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/tests.yml) [![Accessibility check](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/plainspeak-policy-explainer/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/plainspeak-policy-explainer/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/plainspeak-policy-explainer) [![License](https://img.shields.io/github/license/meyeringn/plainspeak-policy-explainer)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/plainspeak-policy-explainer?label=release)](https://github.com/meyeringn/plainspeak-policy-explainer/releases/latest)
 
 **A free, browser-only civic accessibility tool. Paste any public policy text and PlainSpeak scores its reading level, marks up every piece of bureaucratic jargon like an editor's red pen, grades it against the federal plain-language guidelines, and drafts a plainer version.**
